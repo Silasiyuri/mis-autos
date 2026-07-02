@@ -450,43 +450,6 @@ section {
        
           <span class="telefono-parpadeante">  ☎️  +36 20 390 065 39</span>
       <div class="car-grid">
-<style>
-  /* Estilo general para ambas flechas */
-  .nav-arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background-color: rgba(0, 0, 0, 0.5);
-    color: white;
-    font-size: 24px;
-    border: none;
-    padding: 15px 20px;
-    cursor: pointer;
-    border-radius: 50%;
-    z-index: 10;
-    transition: background-color 0.3s ease;
-  }
-
-  /* Cambia el color al pasar el mouse por encima */
-  .nav-arrow:hover {
-    background-color: rgba(0, 0, 0, 0.8);
-  }
-
-  /* Posición de la flecha izquierda */
-  .prev-arrow {
-    left: 10px;
-  }
-
-  /* Posición de la flecha derecha */
-  .next-arrow {
-    right: 10px;
-  }
-
-  /* Asegura que el contenedor padre tenga posición relativa para que las flechas se alineen con él */
-  body, .tu-contenedor-padre {
-    position: relative;
-  }
-</style>
 
 <!-- Estilos dinámicos corregidos y probados para móviles -->
 <style>
@@ -659,46 +622,14 @@ section {
 </div>
 
 <!-- Botón Derecho (Adelante) -->
-<button class="nav-arrow next-arrow" onclick="nextSlide()">&#10095;</button>
+
 <!-- Script de Animación Fluida e Infinita Reparado -->
 <script>
 
-// Función para ir hacia adelante
-function nextSlide() {
-  stopSlider(); // Detiene el auto-play temporalmente para no interferir con el usuario
-  index++;
-  updateSliderPosition(true);
-
-  if (index >= totalOriginals) {
-    setTimeout(() => {
-      index = 0;
-      updateSliderPosition(false);
-    }, 600);
-  }
-  startSlider(); // Reinicia el auto-play
-}
-
-// Función para ir hacia atrás
-function prevSlide() {
-  stopSlider();
-  index--;
-
-  // Si intenta ir más atrás del inicio, salta al final del bucle de forma invisible
-  if (index < 0) {
-    index = totalOriginals - 1;
-    updateSliderPosition(false);
-  } else {
-    updateSliderPosition(true);
-  }
-  startSlider();
 
 
-  
-  const container = document.getElementById('sliderContainer');
-  const track = document.getElementById('sliderTrack');
-  const originalItems = document.querySelectorAll('.slider-item');
-  const modal = document.getElementById('textModal');
-  
+
+ 
   // Duplicamos las tarjetas para crear la ilusión de bucle infinito continuo
   originalItems.forEach(item => {
     const clone = item.cloneNode(true);
