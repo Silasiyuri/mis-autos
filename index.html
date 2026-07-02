@@ -450,6 +450,43 @@ section {
        
           <span class="telefono-parpadeante">  ☎️  +36 20 390 065 39</span>
       <div class="car-grid">
+<style>
+  /* Estilo general para ambas flechas */
+  .nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    font-size: 24px;
+    border: none;
+    padding: 15px 20px;
+    cursor: pointer;
+    border-radius: 50%;
+    z-index: 10;
+    transition: background-color 0.3s ease;
+  }
+
+  /* Cambia el color al pasar el mouse por encima */
+  .nav-arrow:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+  }
+
+  /* Posición de la flecha izquierda */
+  .prev-arrow {
+    left: 10px;
+  }
+
+  /* Posición de la flecha derecha */
+  .next-arrow {
+    right: 10px;
+  }
+
+  /* Asegura que el contenedor padre tenga posición relativa para que las flechas se alineen con él */
+  body, .tu-contenedor-padre {
+    position: relative;
+  }
+</style>
 
 <!-- Estilos dinámicos corregidos y probados para móviles -->
 <style>
@@ -558,16 +595,15 @@ section {
     .slider-item p { font-size: 13px !important; }
   }
 </style>
-
+<!-- Botón Izquierdo (Atrás) -->
+<button class="nav-arrow prev-arrow" onclick="prevSlide()">&#10094;</button>
 <!-- Contenedor Principal -->
 <div class="slider-container" id="sliderContainer">
   <div class="slider-track" id="sliderTrack">
 
     <!-- TARJETA 1 -->
-    <!-- Ejemplo para la TARJETA 1 -->
-<div class="slider-item" onclick="openModal(this)" style="background-image: linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)), url('favicon.png'); background-size: cover; background-position: center;">
-
-    <div class="slider-item" onclick="openModal(this)">
+  
+   <div class="slider-item" onclick="openModal(this)">
       <h3 style="margin: 5px 0; font-size: 16px; color: #333;">⏱️ 1. Időt spórolsz: Azonnali készpénzfizetés</h3>
       <p style="color: #d9534f; font-weight: bold; margin: 10px 0; font-size: 15px; line-height: 1.4;">
         A magánszemélyeknek való értékesítés átlagosan 4-6 hetet vesz igénybe. Ez idő alatt folyamatosan telefonokat kell fogadnod, idegenekkel kell egyeztetned...
@@ -986,6 +1022,39 @@ opcionUno.addEventListener('click', function(event) {
                 });
             }
         });
+
+
+// Función para ir hacia adelante
+function nextSlide() {
+  stopSlider(); // Detiene el auto-play temporalmente para no interferir con el usuario
+  index++;
+  updateSliderPosition(true);
+
+  if (index >= totalOriginals) {
+    setTimeout(() => {
+      index = 0;
+      updateSliderPosition(false);
+    }, 600);
+  }
+  startSlider(); // Reinicia el auto-play
+}
+
+// Función para ir hacia atrás
+function prevSlide() {
+  stopSlider();
+  index--;
+
+  // Si intenta ir más atrás del inicio, salta al final del bucle de forma invisible
+  if (index < 0) {
+    index = totalOriginals - 1;
+    updateSliderPosition(false);
+  } else {
+    updateSliderPosition(true);
+  }
+  startSlider();
+}
+
+  
     </script>
 
 
