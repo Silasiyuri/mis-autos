@@ -662,6 +662,38 @@ section {
 <button class="nav-arrow next-arrow" onclick="nextSlide()">&#10095;</button>
 <!-- Script de Animación Fluida e Infinita Reparado -->
 <script>
+
+// Función para ir hacia adelante
+function nextSlide() {
+  stopSlider(); // Detiene el auto-play temporalmente para no interferir con el usuario
+  index++;
+  updateSliderPosition(true);
+
+  if (index >= totalOriginals) {
+    setTimeout(() => {
+      index = 0;
+      updateSliderPosition(false);
+    }, 600);
+  }
+  startSlider(); // Reinicia el auto-play
+}
+
+// Función para ir hacia atrás
+function prevSlide() {
+  stopSlider();
+  index--;
+
+  // Si intenta ir más atrás del inicio, salta al final del bucle de forma invisible
+  if (index < 0) {
+    index = totalOriginals - 1;
+    updateSliderPosition(false);
+  } else {
+    updateSliderPosition(true);
+  }
+  startSlider();
+
+
+  
   const container = document.getElementById('sliderContainer');
   const track = document.getElementById('sliderTrack');
   const originalItems = document.querySelectorAll('.slider-item');
@@ -1026,35 +1058,7 @@ opcionUno.addEventListener('click', function(event) {
         });
 
 
-// Función para ir hacia adelante
-function nextSlide() {
-  stopSlider(); // Detiene el auto-play temporalmente para no interferir con el usuario
-  index++;
-  updateSliderPosition(true);
 
-  if (index >= totalOriginals) {
-    setTimeout(() => {
-      index = 0;
-      updateSliderPosition(false);
-    }, 600);
-  }
-  startSlider(); // Reinicia el auto-play
-}
-
-// Función para ir hacia atrás
-function prevSlide() {
-  stopSlider();
-  index--;
-
-  // Si intenta ir más atrás del inicio, salta al final del bucle de forma invisible
-  if (index < 0) {
-    index = totalOriginals - 1;
-    updateSliderPosition(false);
-  } else {
-    updateSliderPosition(true);
-  }
-  startSlider();
-}
 
   
     </script>
