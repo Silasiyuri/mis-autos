@@ -3,20 +3,25 @@
 <head>
 
 <meta name="google-site-verification" content="g3TXNBtI3GeuqkLVfzSm1LgdsqiEbqojGHjeE8i8T5Q" />
-  
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
- 
-<!-- Opción A: Copia y pega esto si la carpeta "images" está en la raíz -->
-<link rel="icon" type="image/png" sizes="32x32" href="images/Photoroom_20260626_235125.png?v=7"> 
-<link rel="icon" type="image/png" sizes="16x16" href="images/Photoroom_20260626_235125.png?v=7"> 
-<link rel="apple-touch-icon" href="images/Photoroom_20260626_235125.png?v=7"> 
-<link rel="shortcut icon" href="images/Photoroom_20260626_235125.png?v=7">
 
-  
+<!-- Reemplaza tus líneas anteriores por estas exactamente -->
+<link rel="icon" type="image/png" sizes="32x32" href="/mis-autos/images/Photoroom_20260626_235125.png?v=4">
+<link rel="icon" type="image/png" sizes="16x16" href="/mis-autos/images/Photoroom_20260626_235125.png?v=4">
+<link rel="apple-touch-icon" href="/mis-autos/images/Photoroom_20260626_235125.png?v=4">
+
+<!-- Atajo estándar que Google siempre busca por defecto -->
+<link rel="shortcut icon" href="/mis-autos/images/Photoroom_20260626_235125.png?v=4">
+
+
+
+
+
     <title>SZHYDAUTÓ  | Autófelvásárlás & Eladás | Használt Autók Kínálata Felvásárlás</title>
     <meta name="google-site-verification" content="JbQb_43p3hBTcK_bIe7E3wntSatdmVW8DaB4tw8s0UM" />
-   
+
 
 
 
@@ -62,18 +67,18 @@
 
   /* contenedor de kinalat */
 #kinalat .section-title {
-    
+
   font-size: 2.5rem;
-    
+
   text-align: center;
     font-weight: bold;
-    
+
     /* Color dorado mate */
     color: #FFD700;
 }
 
 
-    
+
   .miniatura {
     width: 65px;             
     height: 45px;
@@ -89,14 +94,14 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
-    
+
 <script>
   var form = document.getElementById("my-form");
-  
+
   async function handleSubmit(event) {
     event.preventDefault(); // Evita que la página se recargue
     var data = new FormData(event.target);
-    
+
     // Envía los datos de forma asíncrona
     fetch(event.target.action, {
       method: form.method,
@@ -115,7 +120,7 @@
       alert("Hubo un problema de conexión.");
     });
   }
-  
+
   form.addEventListener("submit", handleSubmit)
 </script>
         body {
@@ -171,10 +176,10 @@
 .hero {
     padding: 100px 0; 
     text-align: center;
-    
+
     /* CORRECCIÓN: Ruta directa sin el punto inicial */
     background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('images/vas.jpg.jpg');
-    
+
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -189,7 +194,7 @@
 .hero p {
     color: #eeeeee !important;
 }
-        
+
         /* Kereső sáv */
         .search-box {
             background-color: white;
@@ -282,7 +287,7 @@
         }
 
 
-        
+
         /* Kapcsolat */
         .contact {
             background-color: #111a22;
@@ -331,7 +336,7 @@
   font-weight: bold;
   font-size: 16px;
   margin-left: 20px; /* Ajusta la separación con los otros menús */
-  
+
   /* Aplicar la animación */
   animation: parpadeo 1.5s infinite;
 }
@@ -389,7 +394,7 @@ section {
         </style>
 <!-- Barra de menú adaptativa (Responsive) -->
 <nav style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; width: 100%; padding: 15px 5%; background: #111; z-index: 99999; box-sizing: border-box; gap: 15px;">
-      
+
           <span class="telefono-parpadeante">  ☎️  +36 20 390 065 39</span>
     <!-- LOGO O NOMBRE -->
 
@@ -401,7 +406,7 @@ section {
 
     <!-- Contenedor de los enlaces (Se ajusta automáticamente en celulares) -->
     <div style="display: flex; align-items: center; gap: clamp(15px, 3vw, 30px); position: relative; flex-wrap: wrap;">
-      
+
         <a href="index.html" style="color: white; text-decoration: none; font-weight: bold; font-size: clamp(14px, 4vw, 16px); white-space: nowrap;">Kezdőlap</a>
 <!-- MÓDULO AUTÓELADÁS -->
 <div class="dropdown-container" style="position: relative;">
@@ -415,11 +420,11 @@ section {
      <li><a href="index8.html">Autó Szállitás</a></li>
 </ul>
 </div>
-        
+
         <!-- MÓDULO KAPCSOLAT -->
         <div style="position: relative; display: inline-block;">
             <a href="#" onclick="mostrarMenuTelefono(event)" style="color: white; text-decoration: none; font-weight: bold; font-size: clamp(14px, 4vw, 16px); white-space: nowrap;">Kapcsolat</a>
-            
+
             <div id="caja-telefono" style="display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background:none padding: 8px; border-radius: 4px; z-index: 100000; min-width: 150px; box-shadow: 0px 4px 10px rgba(0,0,0,0.5); border: 1px solid  text-align: center; margin-top: 10px;">
                 <a href="tel:+36203906539" style="text-decoration: none; color: white; display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 10px; font-weight: bold;">
                    ☎️ <span style="white-space: nowrap;">Tel:+36 20 390 065 39</span>
@@ -437,17 +442,17 @@ section {
         <div class="container">
             <h1></h1>
             <p>Szeretnéd lecserélni a jelenlegi autódat, vagy egyszerűen csak készpénzre van szükséged? Az autóeladás papíron egyszerűnek tűnik: lősz néhány fotót, feltöltöd az internetre, és várod a vevőket. A valóságban azonban ez a folyamat gyakran hetekig vagy hónapokig tartó stresszel, vitákkal és csalódásokkal jár.Ha nem szeretnél felesleges köröket futni, mutatjuk, miért jársz a legjobban, ha közvetlenül nekünk adod el a kocsidat!</p>
-       
-        
+
+
         </div>
     </section>
 
-    
+
 
     <!-- Autó kínálat szekció -->
     <section id="kinalat" class="container">
         <h2 class="section-title">Miért a legokosabb döntés nekünk eladni a használt autódat?</h2>
-       
+
           <span class="telefono-parpadeante">  ☎️  +36 20 390 065 39</span>
       <div class="car-grid">
 
@@ -484,7 +489,7 @@ section {
     transform: translateY(-4px);
     box-shadow: 0 6px 20px rgba(0,0,0,0.1);
   }
-  
+
   /* VENTANA FLOTANTE (MODAL) */
   .modal-overlay {
     position: fixed;
@@ -558,15 +563,13 @@ section {
     .slider-item p { font-size: 13px !important; }
   }
 </style>
-<!-- Botón Izquierdo (Atrás) -->
 
 <!-- Contenedor Principal -->
 <div class="slider-container" id="sliderContainer">
   <div class="slider-track" id="sliderTrack">
 
     <!-- TARJETA 1 -->
-  
-   <div class="slider-item" onclick="openModal(this)">
+    <div class="slider-item" onclick="openModal(this)">
       <h3 style="margin: 5px 0; font-size: 16px; color: #333;">⏱️ 1. Időt spórolsz: Azonnali készpénzfizetés</h3>
       <p style="color: #d9534f; font-weight: bold; margin: 10px 0; font-size: 15px; line-height: 1.4;">
         A magánszemélyeknek való értékesítés átlagosan 4-6 hetet vesz igénybe. Ez idő alatt folyamatosan telefonokat kell fogadnod, idegenekkel kell egyeztetned...
@@ -621,25 +624,26 @@ section {
   </div>
 </div>
 
-<!-- Botón Derecho (Adelante) -->
-
 <!-- Script de Animación Fluida e Infinita Reparado -->
 <script>
+  const container = document.getElementById('sliderContainer');
+  const track = document.getElementById('sliderTrack');
+  const originalItems = document.querySelectorAll('.slider-item');
+  const modal = document.getElementById('textModal');
 
- 
   // Duplicamos las tarjetas para crear la ilusión de bucle infinito continuo
   originalItems.forEach(item => {
     const clone = item.cloneNode(true);
     track.appendChild(clone);
   });
-  
+
   let index = 0;
   let sliderInterval;
   const totalOriginals = originalItems.length;
 
   function updateSliderPosition(animate = true) {
     const isMobile = window.innerWidth <= 768;
-    
+
     // Si es móvil, delegamos el centrado al motor nativo (Evita el desfase de píxeles)
     if (isMobile) {
       track.style.transform = 'none';
@@ -682,10 +686,10 @@ section {
     stopSlider();
     const title = element.querySelector('h3').innerText;
     const body = element.querySelector('.full-text').innerText;
-    
+
     document.getElementById('modalTitle').innerText = title;
     document.getElementById('modalBody').innerText = body;
-    
+
     modal.classList.add('active');
   }
 
@@ -725,10 +729,10 @@ section {
         foto.addEventListener('click', function() {
           // Cambia la imagen grande de ESTA tarjeta específica
           imagenGrande.src = this.src;
-          
+
           // Limpia los bordes de las miniaturas de ESTA tarjeta únicamente
           miniaturas.forEach(f => f.style.border = '2px solid transparent');
-          
+
           // Añade el borde azul a la miniatura seleccionada
           this.style.border = '2px solid #007bff';
         });
@@ -743,10 +747,10 @@ section {
       <!-- En tu index.html (justo al inicio de esa sección negra de la foto) -->
             <h2 class="section-title" style="color: white;">Saját autót adna el?</h2>
             <p style="text-align: center; margin-bottom: 30px; color: #bdc3c7;">Töltse ki az űrlapot, és munkatársunk hamarosan küldi a készpénzes ajánlatot!</p>
-            
+
 
      <form id="my-form" action="https://formspree.io/f/mreveage" method="POST">
-    
+
     <div class="form-group">
         <label>Az Ön neve:</label>
         <!-- Se añade tipo y un 'name' descriptivo -->
@@ -776,11 +780,11 @@ section {
 
 <script>
   var form = document.getElementById("my-form");
-  
+
   async function handleSubmit(event) {
     event.preventDefault(); // Evita que la página se recargue
     var data = new FormData(event.target);
-    
+
     // Envía los datos de forma asíncrona
     fetch(event.target.action, {
       method: form.method,
@@ -799,7 +803,7 @@ section {
       alert("Hubo un problema de conexión.");
     });
   }
-  
+
   form.addEventListener("submit", handleSubmit)
 </script>
             <script>
@@ -817,9 +821,9 @@ function cerrarVentanas() {
     <div style="background: #111; border: 2px solid red; padding: 25px; border-radius: 10px; max-width: 900px; width: 100%; position: relative; color: white; max-height: 90vh; overflow-y: auto;">
         <!-- Bezárás gomb -->
         <button onclick="cerrarVentanas()" style="position: absolute; top: 15px; right: 15px; background: red; color: white; border: none; padding: 8px 14px; cursor: pointer; font-weight: bold; border-radius: 5px;">X</button>
-        
+
         <h3 style="text-align: center; margin-bottom: 25px; color: red; font-size: 24px;">Autóeladás Opciók</h3>
-        
+
         <!-- A 6 doboz rácsszerkezete -->
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px;">
             <div style="background: #222; padding: 15px; border-radius: 5px; border: 1px solid #444;"><h4>1. Opció</h4><p>Részletek...</p></div>
@@ -838,7 +842,7 @@ function cerrarVentanas() {
   function mostrarMenuTelefono(event) {
     event.preventDefault();    // Evita que la página salte hacia arriba
     event.stopPropagation();   // DETIENE EL CLIC para que no active el cierre automático
-    
+
     const caja = document.getElementById('caja-telefono');
     if (caja) {
       // Si está escondido lo muestra, si está visible lo esconde
@@ -854,10 +858,10 @@ function cerrarVentanas() {
   // Usamos 'pointerdown' porque reacciona al instante tanto en PC como en pantallas táctiles de celulares
   document.addEventListener('pointerdown', function(event) {
     const caja = document.getElementById('caja-telefono');
-    
+
     // Si el menú existe y está abierto en la pantalla
     if (caja && caja.style.display === 'block') {
-      
+
       // Si el clic/toque fue FUERA del recuadro del teléfono, lo escondemos
       if (!caja.contains(event.target)) {
         caja.style.display = 'none';
@@ -891,7 +895,7 @@ function mostrarMenuTelefono(event) {
     <!-- El contenido de tu pie de página aquí -->
 </footer>
         <!-- ... Todo el contenido de tu página ... -->
-    
+
     <footer id="pie-pagina">
         <p>Fin de la página</p>
     </footer>
@@ -904,7 +908,7 @@ const menuContenedor = document.getElementById('menu-desplegable'); // El bloque
 // 2. Ejecutamos la acción al hacer clic
 opcionUno.addEventListener('click', function(event) {
     event.preventDefault(); // Evita saltos bruscos
-    
+
     // ACCIÓN 1: Bajar al final de la página
     if (parteInferior) {
         parteInferior.scrollIntoView({ 
@@ -917,7 +921,7 @@ opcionUno.addEventListener('click', function(event) {
     if (menuContenedor) {
         // Opción A: Si usas CSS para ocultarlo cambiando el display
         menuContenedor.style.display = 'none';
-        
+
         // Opción B: Si usas una clase de CSS para abrirlo/cerrarlo (ej. 'show' o 'active')
         // menuContenedor.classList.remove('show'); 
     }
@@ -938,7 +942,7 @@ opcionUno.addEventListener('click', function(event) {
             opcionUno.addEventListener('click', function(event) {
                 event.preventDefault(); // Detiene cualquier comportamiento por defecto
                 event.stopPropagation(); // Evita conflictos con la función mostrarSeisVentanas
-                
+
                 // 1. Desplaza la pantalla suavemente hacia abajo
                 if (parteInferior) {
                     parteInferior.scrollIntoView({ 
@@ -970,7 +974,7 @@ opcionUno.addEventListener('click', function(event) {
                 opcionUno.addEventListener('click', function(event) {
                     event.preventDefault();
                     event.stopPropagation();
-                    
+
                     if (parteInferior) {
                         parteInferior.scrollIntoView({ 
                             behavior: 'smooth', 
@@ -984,20 +988,32 @@ opcionUno.addEventListener('click', function(event) {
                 });
             }
         });
-
-
-
-
-  
     </script>
 
 
 
 
 
+<!-- 2. Datos estructurados actualizados con tu dirección de GitHub -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "SZHYD",
+  "url": "https://szhydautó.hu/mis-autos",
+  "logo": "http://szhydautó.hu/mis-autos"
+}
+</script> 
+<!-- 2. Datos estructurados actualizados con tu dirección de GitHub --> 
+      <scripttype="application/ld+json"> 
+        { "@context": "https://schema.org", 
+        "@type": "Organization","name": "SZNYD",
+        "url": "https://sznydauto.hu", 
+        "logo": "https://sznydauto.hu/images/Photoroom_20260626_235125.png" }
+      </script>
 
-      
-        
+
+
 </body>
 </html>
 <script>
@@ -1024,7 +1040,7 @@ opcionUno.addEventListener('click', function(event) {
         if (opcionUno) {
             opcionUno.addEventListener('click', function(event) {
                 event.preventDefault();
-                
+
                 // Baja al final de la página
                 if (parteInferior) {
                     parteInferior.scrollIntoView({ 
@@ -1230,7 +1246,7 @@ btnFotoOrigen.addEventListener('click', function() {
       const tarjeta = this.parentElement.parentElement;
       // Encuentra la foto grande que está dentro de esa misma tarjeta
       const fotoGrande = tarjeta.querySelector('.foto-principal');
-      
+
       if (fotoGrande) {
         // Intercambia la imagen grande por la pequeña que tocaste
         fotoGrande.src = this.src;
@@ -1245,19 +1261,19 @@ btnFotoOrigen.addEventListener('click', function() {
   // Buscamos todas las imágenes pequeñas de la página
   document.querySelectorAll('div style*="display: flex" img, .miniatura, .bmw-miniatura').forEach(miniatura => {
     miniatura.style.cursor = 'pointer';
-    
+
     miniatura.addEventListener('click', function() {
       // Subimos dos niveles en el código para encontrar la tarjeta completa de este auto
       const tarjeta = this.parentElement.parentElement;
-      
+
       // Buscamos la primera imagen grande que está dentro de esa tarjeta
       const fotoGrande = tarjeta.querySelector('img:not(div style*="display: flex" img)');
-      
+
       if (fotoGrande) {
         // Intercambiamos la imagen grande por la pequeña que tocaste
         fotoGrande.src = this.src;
       }
-      
+
       // Opcional: quitamos el borde a las demás fotos pequeñas de esta tarjeta y se lo ponemos a la activa
       const todasLasPequeñas = this.parentElement.querySelectorAll('img');
       todasLasPequeñas.forEach(img => img.style.border = '2px solid transparent');
@@ -1273,16 +1289,15 @@ btnFotoOrigen.addEventListener('click', function() {
       const tarjeta = this.closest('.tarjeta-auto');
       // Encuentra el recuadro grande dentro de esa tarjeta
       const fotoGrande = tarjeta.querySelector('.foto-principal');
-      
+
       if (fotoGrande) {
         // Pone la imagen pequeña en el lugar de la grande
         fotoGrande.src = this.src;
       }
 
-      
+
     });
   });
-</script>
 </script>
 </script>
 </script>
