@@ -450,203 +450,120 @@ section {
        
           <span class="telefono-parpadeante">  ☎️  +36 20 390 065 39</span>
       <div class="car-grid">
+<!-- Estilos para las flechas y ocultado en móviles -->
 <style>
-  /* Estilo general para ambas flechas */
+  /* Contenedor relativo para posicionar las flechas con precisión */
+  .slider-wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+  }
+
   .nav-arrow {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: rgba(0, 0, 0, 0.4);
     color: white;
     font-size: 24px;
     border: none;
-    padding: 15px 20px;
+    width: 50px;
+    height: 50px;
     cursor: pointer;
     border-radius: 50%;
     z-index: 10;
-    transition: background-color 0.3s ease;
-  }
-
-  /* Cambia el color al pasar el mouse por encima */
-  .nav-arrow:hover {
-    background-color: rgba(0, 0, 0, 0.8);
-  }
-
-  /* Posición de la flecha izquierda */
-  .prev-arrow {
-    left: 10px;
-  }
-
-  /* Posición de la flecha derecha */
-  .next-arrow {
-    right: 10px;
-  }
-
-  /* Asegura que el contenedor padre tenga posición relativa para que las flechas se alineen con él */
-  body, .tu-contenedor-padre {
-    position: relative;
-  }
-</style>
-
-<!-- Estilos dinámicos corregidos y probados para móviles -->
-<style>
-  .slider-container {
-    max-width: 1000px;
-    margin: 20px auto;
-    overflow: hidden;
-    background: none
-    border-radius: 8px;
-    padding: 40px 0;
-    font-family: sans-serif;
-    box-sizing: border-box;
-    position: relative;
-    width: 100%;
-  }
-  .slider-track {
+    transition: background-color 0.3s ease, transform 0.2s ease;
     display: flex;
-    gap: 60px; /* Separación extrema en PC */
-    width: 100%;
-  }
-  .slider-item {
-    flex: 0 0 calc(50% - 30px); /* Dos tarjetas perfectas en PC */
-    box-sizing: border-box;
-    background: #ffffff;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
-    cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-  .slider-item:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
-  }
-  
-  /* VENTANA FLOTANTE (MODAL) */
-  .modal-overlay {
-    position: fixed;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(0, 0, 0, 0.6);
-    display: flex;
-    justify-content: center;
     align-items: center;
-    z-index: 9999;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-    padding: 15px;
-    box-sizing: border-box;
-  }
-  .modal-overlay.active {
-    opacity: 1;
-    pointer-events: auto;
-  }
-  .modal-content {
-    background: #ffffff;
-    padding: 30px;
-    border-radius: 12px;
-    max-width: 600px;
-    width: 100%;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-    position: relative;
-    font-family: sans-serif;
-    box-sizing: border-box;
-    max-height: 85vh;
-    overflow-y: auto;
-  }
-  .modal-close {
-    position: absolute;
-    top: 12px; right: 15px;
-    font-size: 32px;
-    color: #888;
-    cursor: pointer;
-    border: none;
-    background: none;
-    line-height: 1;
+    justify-content: center;
   }
 
-  /* 📱 SOLUCIÓN DE CENTRADO ABSOLUTO PARA CELULARES */
+  .nav-arrow:hover {
+    background-color: rgba(0, 0, 0, 0.7);
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  .nav-arrow:active {
+    transform: translateY(-50%) scale(0.95);
+  }
+
+  .prev-arrow {
+    left: 15px;
+  }
+
+  .next-arrow {
+    right: 15px;
+  }
+
+  /* Oculta las flechas en pantallas táctiles/móviles (menores a 768px) */
   @media (max-width: 768px) {
-    .slider-container {
-      overflow-x: auto; /* Permite scroll nativo si falla el script */
-      scroll-snap-type: x mandatory; /* Fuerza a que las tarjetas se claven en el centro */
-      -webkit-overflow-scrolling: touch;
-      padding: 30px 0;
+    .nav-arrow {
+      display: none !important;
     }
-    .slider-track {
-      gap: 40px; /* Separación limpia en móviles */
-      padding: 0 40px; /* Espacio de seguridad lateral */
-      width: max-content; /* Evita que los elementos colapsen */
-    }
-    .slider-item {
-      flex: 0 0 78vw; /* Ancho fijo basado en la pantalla del celular */
-      scroll-snap-align: center; /* ALINEACIÓN CENTRAL PERFECTA */
-      padding: 20px;
-    }
-    /* Oculta la barra de scroll horizontal para estética */
-    .slider-container::-webkit-scrollbar {
-      display: none;
-    }
-    .slider-container {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-    .slider-item h3 { font-size: 15px !important; }
-    .slider-item p { font-size: 13px !important; }
   }
 </style>
-<!-- Botón Izquierdo (Atrás) -->
-<button class="nav-arrow prev-arrow" onclick="prevSlide()">&#10094;</button>
-<!-- Contenedor Principal -->
-<div class="slider-container" id="sliderContainer">
-  <div class="slider-track" id="sliderTrack">
 
-    <!-- TARJETA 1 -->
-  
-   <div class="slider-item" onclick="openModal(this)">
-      <h3 style="margin: 5px 0; font-size: 16px; color: #333;">⏱️ 1. Időt spórolsz: Azonnali készpénzfizetés</h3>
-      <p style="color: #d9534f; font-weight: bold; margin: 10px 0; font-size: 15px; line-height: 1.4;">
-        A magánszemélyeknek való értékesítés átlagosan 4-6 hetet vesz igénybe. Ez idő alatt folyamatosan telefonokat kell fogadnod, idegenekkel kell egyeztetned...
-      </p>
-      <div class="full-text" style="display:none;">
-        A magánszemélyeknek való értékesítés átlagosan 4-6 hetet vesz igénybe. Ez idő alatt folyamatosan telefonokat kell fogadnod, idegenekkel kell egyeztetned, akik aztán vagy eljönnek a megbeszélt időpontra, vagy nem. Nálunk: Elhozod az autót, mi felmérjük az állapotát, és ha megegyezünk, azonnal, készpénzben vagy azonnali banki utalással kifizetjük a vételárat. Akár 1 óra alatt túl lehetsz az egészen!
+<!-- Contenedor Envoltorio Nuevo -->
+<div class="slider-wrapper">
+
+  <!-- Botón Izquierdo (Atrás) -->
+  <button class="nav-arrow prev-arrow" onclick="prevSlide()" aria-label="Anterior">&#10094;</button>
+
+  <!-- Contenedor Principal Original -->
+  <div class="slider-container" id="sliderContainer" style="width: 100%; overflow: hidden;">
+    <div class="slider-track" id="sliderTrack">
+
+      <!-- TARJETA 1 -->
+      <div class="slider-item" onclick="openModal(this)">
+        <h3 style="margin: 5px 0; font-size: 16px; color: #333;">⏱️ 1. Időt spórolsz: Azonnali készpénzfizetés</h3>
+        <p style="color: #d9534f; font-weight: bold; margin: 10px 0; font-size: 15px; line-height: 1.4;">
+          A magánszemélyeknek való értékesítés átlagosan 4-6 hetet vesz igénybe. Ez idő alatt folyamatosan telefonokat kell fogadnod, idegenekkel kell egyeztetned...
+        </p>
+        <div class="full-text" style="display:none;">
+          A magánszemélyeknek való értékesítés átlagosan 4-6 hetet vesz igénybe. Ez idő alatt folyamatosan telefonokat kell fogadnod, idegenekkel kell egyeztetned, akik aztán vagy eljönnek a megbeszélt időpontra, vagy nem. Nálunk: Elhozod az autót, mi felmérjük az állapotát, és ha megegyezünk, azonnal, készpénzben vagy azonnali banki utalással kifizetjük a vételárat. Akár 1 óra alatt túl lehetsz az egészen!
+        </div>
       </div>
-    </div>
 
-    <!-- TARJETA 2 -->
-    <div class="slider-item" onclick="openModal(this)">
-      <h3 style="margin: 5px 0; font-size: 16px; color: #333;">📑 2. Nincs adminisztrációs rémálom</h3>
-      <p style="color: #d9534f; font-weight: bold; margin: 10px 0; font-size: 15px; line-height: 1.4;">
-        Az autóeladás rengeteg papírmunkával jár. Egy hibásan kitöltött adásvételi szerződés, vagy a hiányos lejelentés az okmányirodában...
-      </p>
-      <div class="full-text" style="display:none;">
-        Az autóeladás rengeteg papírmunkával jár. Egy hibásan kitöltött adásvételi szerződés, vagy a hiányos lejelentés az okmányirodában komoly büntetéseket vagy adózási problémákat vonhat maga után. Nálunk: A teljes hivatalos ügyintézést, a szerződésírást és a papírmunkát mi intézzük helyetted. Neked csak aláírnod kell, a többi a mi dolgunk.
+      <!-- TARJETA 2 -->
+      <div class="slider-item" onclick="openModal(this)">
+        <h3 style="margin: 5px 0; font-size: 16px; color: #333;">📑 2. Nincs adminisztrációs rémálom</h3>
+        <p style="color: #d9534f; font-weight: bold; margin: 10px 0; font-size: 15px; line-height: 1.4;">
+          Az autóeladás rengeteg papírmunkával jár. Egy hibásan kitöltött adásvételi szerződés, vagy a hiányos lejelentés az okmányirodában...
+        </p>
+        <div class="full-text" style="display:none;">
+          Az autóeladás rengeteg papírmunkával jár. Egy hibásan kitöltött adásvételi szerződés, vagy a hiányos lejelentés az okmányirodában komoly büntetéseket vagy adózási problémákat vonhat maga után. Nálunk: A teljes hivatalos ügyintézést, a szerződésírást és a papírmunkát mi intézzük helyetted. Neked csak aláírnod kell, a többi a mi dolgunk.
+        </div>
       </div>
-    </div>
 
-    <!-- TARJETA 3 -->
-    <div class="slider-item" onclick="openModal(this)">
-      <h3 style="margin: 5px 0; font-size: 16px; color: #333;">🛠️ 3. Állapottól függetlenül vásárolunk</h3>
-      <p style="color: #d9534f; font-weight: bold; margin: 10px 0; font-size: 15px; line-height: 1.4;">
-        A magánvevők tökéletes, karcolásmentes autót keresnek olcsón. Ha a kocsidnak esztétikai hibája van, sokat futott...
-      </p>
-      <div class="full-text" style="display:none;">
-        A magánvevők tökéletes, karcolásmentes autót keresnek olcsón. Ha a kocsidnak esztétikai hibája van, sokat futott, esetleg motorhibás vagy törött, magánszemélynek szinte lehetetlen eladni. Nálunk: Mi pontosan tudjuk, mekkora érték rejlik egy használt autóban. Bármilyen márkájú, korú vagy állapotú járművet szívesen felvásárolunk a reális piaci áron.
+      <!-- TARJETA 3 -->
+      <div class="slider-item" onclick="openModal(this)">
+        <h3 style="margin: 5px 0; font-size: 16px; color: #333;">🛠️ 3. Állapottól függetlenül vásárolunk</h3>
+        <p style="color: #d9534f; font-weight: bold; margin: 10px 0; font-size: 15px; line-height: 1.4;">
+          A magánvevők tökéletes, karcolásmentes autót keresnek olcsón. Ha a kocsidnak esztétikai hibája van, sokat futott...
+        </p>
+        <div class="full-text" style="display:none;">
+          A magánvevők tökéletes, karcolásmentes autót keresnek olcsón. Ha a kocsidnak esztétikai hibája van, sokat futott, esetleg motorhibás vagy törött, magánszemélynek szinte lehetetlen eladni. Nálunk: Mi pontosan tudjuk, mekkora érték rejlik egy használt autóban. Bármilyen márkájú, korú vagy állapotú járművet szívesen felvásárolunk a reális piaci áron.
+        </div>
       </div>
-    </div>
 
-    <!-- TARJETA 4 -->
-    <div class="slider-item" onclick="openModal(this)">
-      <h3 style="margin: 5px 0; font-size: 16px; color: #333;">🛡️ 4. Nulla garanciális vita a jövőben</h3>
-      <p style="color: #d9534f; font-weight: bold; margin: 10px 0; font-size: 15px; line-height: 1.4;">
-        A törvények szerint a magánszemélyként eladott autók után is vállalni kell bizonyos szavatosságot a rejtett hibákért...
-      </p>
-      <div class="full-text" style="display:none;">
-        A törvények szerint a magánszemélyként eladott autók után is vállalni kell bizonyos szavatosságot a rejtett hibákért. Ha a vevőnél két hét múlva elromlik valami, visszajöhet, és jogi úton követelheti a javítási költséget. Nálunk: Mi professzionális autófelvásárlók vagyunk. Úgy vesszük meg az autót, ahogy van. Az adásvételi aláírása után minden kockázat a miénk, téged később nem fog senki zaklatni telefonon.
+      <!-- TARJETA 4 -->
+      <div class="slider-item" onclick="openModal(this)">
+        <h3 style="margin: 5px 0; font-size: 16px; color: #333;">🛡️ 4. Nulla garanciális vita a jövőben</h3>
+        <p style="color: #d9534f; font-weight: bold; margin: 10px 0; font-size: 15px; line-height: 1.4;">
+          A törvények szerint a magánszemélyként eladott autók után os vállalni kell bizonyos szavatosságot a rejtett hibákért...
+        </p>
+        <div class="full-text" style="display:none;">
+          A törvények szerint a magánszemélyként eladott autók után is vállalni kell bizonyos szavatosságot a rejtett hibákért. Ha a vevőnél két hét múlva elromlik valami, visszajöhet, és jogi úton követelheti a javítási költséget. Nálunk: Mi professzionális autófelvásárlók vagyunk. Úgy vesszük meg az autót, ahogy van. Az adásvételi aláírása után minden kockázat a miénk, téged később nem fog senki zaklatni telefonon.
+        </div>
       </div>
-    </div>
 
+    </div>
   </div>
+
+  <!-- Botón Derecho (Adelante) -->
+  <button class="nav-arrow next-arrow" onclick="nextSlide()" aria-label="Siguiente">&#10095;</button>
+
 </div>
 
 <!-- Ventana Flotante Grande -->
@@ -658,48 +575,13 @@ section {
   </div>
 </div>
 
-<!-- Botón Derecho (Adelante) -->
-<button class="nav-arrow next-arrow" onclick="nextSlide()">&#10095;</button>
-<!-- Script de Animación Fluida e Infinita Reparado -->
+<!-- Script Actualizado -->
 <script>
-
-// Función para ir hacia adelante
-function nextSlide() {
-  stopSlider(); // Detiene el auto-play temporalmente para no interferir con el usuario
-  index++;
-  updateSliderPosition(true);
-
-  if (index >= totalOriginals) {
-    setTimeout(() => {
-      index = 0;
-      updateSliderPosition(false);
-    }, 600);
-  }
-  startSlider(); // Reinicia el auto-play
-}
-
-// Función para ir hacia atrás
-function prevSlide() {
-  stopSlider();
-  index--;
-
-  // Si intenta ir más atrás del inicio, salta al final del bucle de forma invisible
-  if (index < 0) {
-    index = totalOriginals - 1;
-    updateSliderPosition(false);
-  } else {
-    updateSliderPosition(true);
-  }
-  startSlider();
-
-
-  
   const container = document.getElementById('sliderContainer');
   const track = document.getElementById('sliderTrack');
   const originalItems = document.querySelectorAll('.slider-item');
   const modal = document.getElementById('textModal');
   
-  // Duplicamos las tarjetas para crear la ilusión de bucle infinito continuo
   originalItems.forEach(item => {
     const clone = item.cloneNode(true);
     track.appendChild(clone);
@@ -712,10 +594,9 @@ function prevSlide() {
   function updateSliderPosition(animate = true) {
     const isMobile = window.innerWidth <= 768;
     
-    // Si es móvil, delegamos el centrado al motor nativo (Evita el desfase de píxeles)
     if (isMobile) {
       track.style.transform = 'none';
-      const itemWidth = track.children[0].offsetWidth + 40; // Ancho + gap móvil
+      const itemWidth = track.children[0].offsetWidth + 40; 
       container.scrollTo({
         left: index * itemWidth,
         behavior: animate ? 'smooth' : 'auto'
@@ -723,7 +604,6 @@ function prevSlide() {
       return;
     }
 
-    // Comportamiento preciso para computadoras
     if (animate) {
       track.style.transition = "transform 0.6s cubic-bezier(0.25, 1, 0.5, 1)";
     } else {
@@ -734,20 +614,48 @@ function prevSlide() {
 
   function startSlider() {
     sliderInterval = setInterval(() => {
-      index++;
-      updateSliderPosition(true);
-
-      if (index >= totalOriginals) {
-        setTimeout(() => {
-          index = 0;
-          updateSliderPosition(false);
-        }, 600); // Salto invisible al inicio
-      }
+      nextSlideAction();
     }, 4000);
   }
 
   function stopSlider() {
     clearInterval(sliderInterval);
+  }
+
+  function nextSlideAction() {
+    index++;
+    updateSliderPosition(true);
+
+    if (index >= totalOriginals) {
+      setTimeout(() => {
+        index = 0;
+        updateSliderPosition(false);
+      }, 600); 
+    }
+  }
+
+  function nextSlide() {
+    stopSlider();
+    nextSlideAction();
+    startSlider();
+  }
+
+  function prevSlide() {
+    stopSlider();
+    index--;
+
+    if (index < 0) {
+      // Salto instantáneo al clon del final para mantener la ilusión infinita
+      index = totalOriginals - 1;
+      updateSliderPosition(false);
+      // Pequeño delay imperceptible para que haga la animación hacia atrás correctamente
+      setTimeout(() => {
+        updateSliderPosition(true);
+      }, 10);
+    } else {
+      updateSliderPosition(true);
+    }
+    startSlider();
   }
 
   function openModal(element) {
