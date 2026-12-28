@@ -1,0 +1,1527 @@
+<!-- ===================================================================== -->
+<!-- BLOQUE 1 COMPLETO: HEAD, SEO LOCAL Y CABECERAS DE SEGURIDAD WEB       -->
+<!-- ===================================================================== -->
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+
+  <meta name="google-site-verification" content="g3TXNBtI3GeuqkLVfzSm1LgdsqiEbqojGHjeE8i8T5Q" />
+  <meta name="google-site-verification" content="JbQb_43p3hBTcK_bIe7E3wntSatdmVW8DaB4tw8s0UM" />
+
+  <link rel="canonical" href="https://xn--szhydaut-23a.hu" />
+  <meta name="description" content="SZHYDAUTÓ (szhydautó.hu) – Azonnali készpénzes autófelvásárlás, roncsautó felvásárlás és 0–24 autószállítás Budapest (Újpest, Zugló, Kőbánya, Csepel) és Pest megye (Érd, Dunakeszi, Gödöllő, Budaörs) területén." />
+  <meta name="keywords" content="autófelvásárlás Budapest, készpénzes autófelvásárlás, roncsautó felvásárlás Pest megye, autószállítás 0-24, SZHYDAUTÓ, szhydautó.hu" />
+  <meta name="geo.region" content="HU-BU" />
+  <meta name="geo.placename" content="Budapest" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://xn--szhydaut-23a.hu" />
+  <meta property="og:title" content="SZHYDAUTÓ | Azonnali Készpénzes Autófelvásárlás & Autószállítás 0–24" />
+  <meta property="og:description" content="Készpénzes autófelvásárlás akár 1 órán belül Budapesten és Pest megyében. Küldjön fotót Viberen vagy WhatsApp-on!" />
+  <meta property="og:image" content="https://xn--szhydaut-23a.hu" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="images/Photoroom_20260626_235125.png?v=7">
+  <link rel="apple-touch-icon" href="images/Photoroom_20260626_235125.png?v=7">
+
+  <title>SZHYDAUTÓ | Prémium Autófelvásárlás Készpénzért & Autószállítás 0–24</title>
+
+<!-- ===================================================================== -->
+<!-- BLOQUE 2 DE 20: FUENTES GOOGLE Y VARIABLES DE DISEÑO EJECUTIVO        -->
+<!-- ===================================================================== -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-body: #07090d;
+      --bg-surface: #0f141d;
+      --bg-card: #141b26;
+      --bg-card-hover: #1a2332;
+      --champagne: #c5a059;
+      --champagne-light: #e2c588;
+      --champagne-border: rgba(197, 160, 89, 0.26);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --shadow-elevated: 0 24px 48px rgba(0, 0, 0, 0.65);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; background-color: var(--bg-body); }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, serif; letter-spacing: 0.4px; }
+    .container { width: 90%; max-width: 1180px; margin: 0 auto; }
+
+/* ===================================================================== */
+/* BLOQUE 3 DE 20: ESTILOS DE NAVBAR, LOGO Y MENÚ HAMBURGUESA            */
+/* ===================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(7, 9, 13, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 13px 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-title { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; letter-spacing: 1.5px; color: var(--text-primary); line-height: 1; }
+    .brand-title span { color: var(--champagne); }
+    .brand-sub { font-size: 10px; text-transform: uppercase; letter-spacing: 1.8px; color: var(--text-secondary); margin-top: 3px; }
+
+    .nav-phone-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: 50px;
+      background: rgba(197, 160, 89, 0.08);
+      border: 1px solid var(--champagne-border);
+      color: var(--champagne-light);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13.5px;
+      transition: all 0.25s ease;
+    }
+
+    .nav-phone-pill:hover { background: var(--champagne); color: #07090d; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background-color: #10b981; }
+
+    .nav-menu { display: flex; align-items: center; gap: 24px; }
+    .nav-link {
+      color: var(--text-primary); text-decoration: none; font-weight: 500; font-size: 14.5px;
+      cursor: pointer; background: none; border: none; font-family: inherit; padding: 6px 0; transition: color 0.25s ease;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--champagne-light); }
+
+    .dropdown-container { position: relative; }
+    .dropdown-menu {
+      display: none; position: absolute; top: calc(100% + 14px); right: 0; min-width: 265px;
+      background: var(--bg-card); border: 1px solid var(--champagne-border); border-radius: 12px;
+      padding: 8px; list-style: none; box-shadow: var(--shadow-elevated); z-index: 1100;
+    }
+    .dropdown-menu.open { display: block; }
+    .dropdown-menu li button {
+      width: 100%; text-align: left; background: transparent; border: none; color: var(--text-primary);
+      padding: 11px 14px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; font-family: inherit;
+    }
+    .dropdown-menu li button:hover { background: rgba(197, 160, 89, 0.12); color: var(--champagne-light); }
+
+    .contact-popover {
+      display: none; position: absolute; top: calc(100% + 14px); right: 0; min-width: 230px;
+      background: var(--bg-card); border: 1px solid var(--champagne-border); border-radius: 12px;
+      padding: 16px; box-shadow: var(--shadow-elevated); z-index: 1100; text-align: center;
+    }
+    .contact-popover.open { display: block; }
+
+    .hamburger-btn {
+      display: none; flex-direction: column; justify-content: center; gap: 5px; width: 40px; height: 40px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-hairline); border-radius: 8px; cursor: pointer; padding: 8px;
+    }
+    .hamburger-btn span { display: block; width: 100%; height: 2px; background-color: var(--champagne-light); border-radius: 2px; transition: all 0.3s ease; }
+    .hamburger-btn.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger-btn.active span:nth-child(2) { opacity: 0; }
+    .hamburger-btn.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    @media (max-width: 960px) {
+      .nav-phone-pill { display: none; }
+      .hamburger-btn { display: flex; }
+      .nav-menu {
+        display: none; position: absolute; top: 100%; left: 0; width: 100%; background: var(--bg-surface);
+        border-bottom: 1px solid var(--champagne-border); flex-direction: column; align-items: stretch; padding: 20px 5%; gap: 10px; box-shadow: var(--shadow-elevated);
+      }
+      .nav-menu.mobile-open { display: flex; }
+      .nav-link { text-align: left; font-size: 16px; padding: 10px 0; border-bottom: 1px solid var(--border-hairline); }
+      .dropdown-menu { position: static; box-shadow: none; border: none; background: rgba(255, 255, 255, 0.02); margin-top: 6px; padding-left: 12px; }
+      .contact-popover { position: static; margin-top: 8px; width: 100%; }
+    }
+/* ===================================================================== */
+/* BLOQUE 4 DE 20: ESTILOS DE HERO, BOTONES Y BARRA DE CREDENCIALES      */
+/* ===================================================================== */
+    .hero {
+      position: relative;
+      padding: clamp(70px, 10vw, 115px) 0 clamp(65px, 9vw, 95px);
+      text-align: center;
+      background-image: linear-gradient(180deg, rgba(7, 9, 13, 0.72) 0%, rgba(7, 9, 13, 0.95) 100%), url('images/hero-budapest.jpg');
+      background-size: cover;
+      background-position: center;
+      border-bottom: 1px solid var(--border-hairline);
+      transition: background-image 0.45s ease-in-out;
+    }
+
+    .hero-badge {
+      display: inline-block; padding: 6px 16px; border-radius: 50px; background: rgba(197, 160, 89, 0.1);
+      border: 1px solid var(--champagne-border); color: var(--champagne-light); font-size: 11.5px;
+      font-weight: 600; text-transform: uppercase; letter-spacing: 1.8px; margin-bottom: 18px;
+    }
+
+    .hero h1 { font-size: clamp(2.1rem, 4.5vw, 3.55rem); color: var(--text-primary); max-width: 860px; margin: 0 auto 18px; line-height: 1.18; font-weight: 700; }
+    .hero h1 span { color: var(--champagne-light); }
+    .hero p { color: #cbd5e1; font-size: clamp(0.98rem, 1.5vw, 1.12rem); max-width: 760px; margin: 0 auto 30px; line-height: 1.8; }
+
+    .hero-actions, .messaging-bar { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .messaging-bar { margin-top: 16px; }
+
+    .btn-champagne {
+      background: linear-gradient(135deg, #c5a059, #a8833e); color: #07090d; padding: 13px 28px;
+      border-radius: 8px; font-weight: 700; font-size: 14.5px; text-decoration: none; border: none; cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .btn-champagne:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(197, 160, 89, 0.28); }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04); color: var(--text-primary); padding: 13px 26px;
+      border-radius: 8px; font-weight: 500; font-size: 14.5px; text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.16); cursor: pointer; transition: all 0.25s ease;
+    }
+    .btn-outline:hover { border-color: var(--champagne); color: var(--champagne-light); }
+
+    .btn-whatsapp, .btn-viber {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 8px;
+      font-weight: 600; font-size: 13.5px; text-decoration: none; color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.12); transition: all 0.25s ease;
+    }
+    .btn-whatsapp { background: rgba(22, 163, 74, 0.22); border-color: rgba(34, 197, 94, 0.4); }
+    .btn-whatsapp:hover { background: rgba(22, 163, 74, 0.38); }
+    .btn-viber { background: rgba(109, 40, 217, 0.22); border-color: rgba(139, 92, 246, 0.4); }
+    .btn-viber:hover { background: rgba(109, 40, 217, 0.38); }
+
+    /* Barra de Credenciales y Estadísticas */
+    .trust-stats-bar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 28px 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      color: var(--champagne-light);
+      line-height: 1.1;
+    }
+
+    .stat-box span {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 768px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    }
+/* ===================================================================== */
+/* BLOQUE 5 DE 20: ESTILOS DE PANELES, CARRUSEL, PASOS Y GALERÍAS        */
+/* ===================================================================== */
+    main { padding-top: 64px; }
+    .service-panel { display: none; animation: panelFade 0.35s ease; }
+    .service-panel.active { display: block; }
+    @keyframes panelFade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-header { text-align: center; margin-bottom: 42px; }
+    .section-header h2 { font-size: clamp(1.85rem, 3.2vw, 2.55rem); color: var(--champagne-light); margin-bottom: 12px; }
+    .section-header p { color: var(--text-secondary); max-width: 700px; margin: 0 auto; font-size: 15.5px; }
+
+    .slider-wrapper { position: relative; max-width: 1140px; margin: 0 auto 65px; padding: 0 52px; }
+    .slider-container { overflow: hidden; padding: 10px 0; touch-action: pan-y; }
+    .slider-track { display: flex; gap: 24px; will-change: transform; }
+    .slider-item {
+      flex: 0 0 calc(50% - 12px); min-width: calc(50% - 12px); background: var(--bg-card);
+      border: 1px solid var(--border-hairline); border-radius: 14px; padding: 28px; cursor: pointer; transition: all 0.25s ease;
+    }
+    .slider-item:hover { transform: translateY(-4px); border-color: var(--champagne-border); background: var(--bg-card-hover); }
+    .slider-item h3 { font-size: 21px; color: var(--champagne-light); margin-bottom: 10px; }
+    .slider-item p { color: #cbd5e1; font-size: 14.5px; line-height: 1.65; }
+    .read-more-tag { display: inline-block; margin-top: 14px; font-size: 13px; font-weight: 600; color: var(--champagne); }
+
+    .nav-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%;
+      background: var(--bg-card); border: 1px solid var(--champagne-border); color: var(--champagne-light); font-size: 16px;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 10;
+    }
+    .nav-arrow:hover { background: var(--champagne); color: #07090d; }
+    .prev-arrow { left: 0; } .next-arrow { right: 0; }
+    @media (max-width: 768px) { .slider-wrapper { padding: 0 6px; } .slider-item { flex: 0 0 88%; min-width: 88%; } .nav-arrow { display: none; } }
+
+    .process-section, .reviews-section, .faq-section, .local-seo-section { padding: 60px 0; border-top: 1px solid var(--border-hairline); }
+    .process-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 22px; }
+    .process-step { background: var(--bg-card); border: 1px solid var(--border-hairline); border-radius: 14px; padding: 26px 22px; transition: all 0.25s ease; }
+    .process-step:hover { transform: translateY(-4px); border-color: var(--champagne-border); }
+    .step-number {
+      width: 36px; height: 36px; border-radius: 50%; background: rgba(197, 160, 89, 0.14); border: 1px solid var(--champagne);
+      color: var(--champagne-light); font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
+    }
+    .process-step h3 { font-size: 20px; color: var(--text-primary); margin-bottom: 8px; }
+    .process-step p { font-size: 14px; color: var(--text-secondary); }
+
+    .info-box-luxury { background: var(--bg-card); border: 1px solid var(--border-hairline); border-radius: 16px; padding: clamp(24px, 4vw, 40px); max-width: 940px; margin: 0 auto 48px; box-shadow: var(--shadow-elevated); }
+    .info-box-luxury p { color: #e2e8f0; font-size: 16.5px; line-height: 1.85; margin-bottom: 18px; }
+
+    .service-photo-banner { width: 100%; max-width: 940px; height: clamp(220px, 38vw, 350px); margin: 0 auto 36px; border-radius: 16px; overflow: hidden; border: 1px solid var(--champagne-border); box-shadow: var(--shadow-elevated); }
+    .service-photo-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .wreck-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; max-width: 940px; margin: 0 auto 60px; }
+    .wreck-card { height: 210px; border-radius: 12px; overflow: hidden; border: 1px solid var(--champagne-border); background: var(--bg-card); }
+    .wreck-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .wreck-card:hover img { transform: scale(1.05); }
+<!-- ===================================================================== -->
+<!-- BLOQUE 6A COMPLETO: ESTILOS DE RESEÑAS, GYIK, FORMULARIO Y FOOTER     -->
+<!-- ===================================================================== -->
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+    .review-card { background: var(--bg-card); border: 1px solid var(--border-hairline); border-radius: 14px; padding: 26px; }
+    .review-stars { color: var(--champagne); font-size: 14px; letter-spacing: 2px; margin-bottom: 10px; }
+    .review-text { color: #cbd5e1; font-size: 14.5px; font-style: italic; margin-bottom: 16px; }
+    .review-author { font-size: 13px; font-weight: 600; color: var(--champagne-light); }
+
+    .faq-list { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .faq-item { background: var(--bg-card); border: 1px solid var(--border-hairline); border-radius: 12px; overflow: hidden; }
+    .faq-question {
+      width: 100%; text-align: left; background: none; border: none; color: var(--text-primary);
+      padding: 18px 22px; font-size: 15.5px; font-weight: 600; font-family: inherit; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .faq-question span { color: var(--champagne); font-size: 20px; transition: transform 0.25s ease; }
+    .faq-item.open .faq-question span { transform: rotate(45deg); }
+    .faq-answer { display: none; padding: 0 22px 18px; color: var(--text-secondary); font-size: 14.5px; line-height: 1.7; }
+    .faq-item.open .faq-answer { display: block; }
+
+    .districts-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 900px; margin: 20px auto 34px; }
+    .district-pill { padding: 8px 16px; border-radius: 50px; background: var(--bg-card); border: 1px solid var(--border-hairline); color: #cbd5e1; font-size: 13px; font-weight: 500; }
+    .google-trust-card { max-width: 760px; margin: 0 auto; background: var(--bg-card); border: 1px solid var(--champagne-border); border-radius: 16px; padding: 30px 24px; text-align: center; }
+
+    .contact-section { padding: 75px 0; background: var(--bg-surface); border-top: 1px solid var(--border-hairline); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 36px; align-items: start; }
+    @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+
+    .contact-card-info, .form-card { background: var(--bg-card); border: 1px solid var(--border-hairline); border-radius: 16px; padding: clamp(24px, 4vw, 36px); box-shadow: var(--shadow-elevated); }
+    .contact-item { margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid var(--border-hairline); }
+    .contact-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .contact-label { font-size: 11.5px; text-transform: uppercase; letter-spacing: 1.4px; color: var(--text-secondary); margin-bottom: 6px; }
+    .contact-value { font-size: 21px; font-weight: 700; color: var(--champagne-light); text-decoration: none; word-break: break-word; }
+
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 600px) { .form-row-2 { grid-template-columns: 1fr; } }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 500; color: #cbd5e1; margin-bottom: 7px; }
+    .form-group input, .form-group select {
+      width: 100%; padding: 12px 14px; background: var(--bg-body); border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px; color: var(--text-primary); font-size: 14.5px; font-family: inherit;
+    }
+    .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--champagne); }
+    .optional-divider { margin: 20px 0 14px; padding-top: 14px; border-top: 1px dashed var(--champagne-border); font-size: 11.5px; font-weight: 600; color: var(--champagne-light); text-transform: uppercase; letter-spacing: 1px; }
+<!-- ===================================================================== -->
+<!-- BLOQUE 6B COMPLETO: COMPARATIVA, MARCAS, CALCULADORA, FLOTAS, DOCS/QR -->
+<!-- ===================================================================== -->
+    .compare-section, .brands-section, .calc-section, .fleet-section, .docs-section, .gmb-section { padding: 60px 0; border-top: 1px solid var(--border-hairline); }
+    .compare-table-wrap { max-width: 920px; margin: 0 auto; background: var(--bg-card); border: 1px solid var(--champagne-border); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-elevated); }
+    .compare-table { width: 100%; border-collapse: collapse; text-align: left; }
+    .compare-table th, .compare-table td { padding: 16px 20px; border-bottom: 1px solid var(--border-hairline); font-size: 14.5px; }
+    .compare-table th { background: rgba(197, 160, 89, 0.12); color: var(--champagne-light); font-family: 'Cormorant Garamond', serif; font-size: 20px; }
+    .compare-table td:nth-child(2) { color: #94a3b8; }
+    .compare-table td:nth-child(3) { color: #f8fafc; font-weight: 600; background: rgba(197, 160, 89, 0.04); }
+    @media (max-width: 650px) { .compare-table th, .compare-table td { padding: 12px 10px; font-size: 13px; } }
+
+    .brands-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 12px; max-width: 980px; margin: 0 auto; }
+    .brand-chip { background: var(--bg-card); border: 1px solid var(--border-hairline); border-radius: 10px; padding: 14px 10px; text-align: center; font-weight: 600; font-size: 14px; color: var(--text-primary); cursor: pointer; transition: all 0.2s ease; }
+    .brand-chip:hover { border-color: var(--champagne); color: var(--champagne-light); transform: translateY(-2px); }
+
+    .calc-card { max-width: 860px; margin: 0 auto; background: var(--bg-card); border: 1px solid var(--champagne-border); border-radius: 16px; padding: clamp(22px, 4vw, 34px); box-shadow: var(--shadow-elevated); }
+    .calc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+    @media (max-width: 720px) { .calc-grid { grid-template-columns: 1fr; } }
+
+    .fleet-card {
+      max-width: 940px; margin: 0 auto; background: var(--bg-card); border: 1px solid var(--champagne-border);
+      border-radius: 16px; padding: clamp(26px, 4vw, 40px); display: grid; grid-template-columns: 1.4fr 1fr;
+      gap: 28px; align-items: center; box-shadow: var(--shadow-elevated);
+    }
+    @media (max-width: 780px) { .fleet-card { grid-template-columns: 1fr; } }
+
+    .docs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 20px; max-width: 1060px; margin: 0 auto; }
+    .doc-card { background: var(--bg-card); border: 1px solid var(--champagne-border); border-radius: 14px; padding: 26px 22px; text-align: left; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .doc-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-elevated); }
+    .doc-icon { width: 44px; height: 44px; border-radius: 10px; background: rgba(197, 160, 89, 0.14); border: 1px solid var(--champagne); color: var(--champagne-light); display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 14px; }
+    .doc-card h3 { font-size: 20px; color: var(--text-primary); margin-bottom: 8px; }
+    .doc-card p { font-size: 13.5px; color: var(--text-secondary); line-height: 1.65; }
+
+    .gmb-card { max-width: 960px; margin: 0 auto; background: var(--bg-card); border: 1px solid var(--champagne-border); border-radius: 16px; padding: clamp(24px, 4vw, 38px); display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 28px; align-items: center; box-shadow: var(--shadow-elevated); }
+    @media (max-width: 780px) { .gmb-card { grid-template-columns: 1fr; text-align: center; } }
+    .qr-box { background: #ffffff; padding: 16px; border-radius: 14px; border: 2px solid var(--champagne); text-align: center; max-width: 210px; margin: 0 auto; }
+    .qr-box img { width: 155px; height: 155px; display: block; margin: 0 auto 8px; }
+    .qr-box span { display: block; color: #111827; font-size: 11.5px; font-weight: 700; }
+
+<!-- ===================================================================== -->
+<!-- BLOQUE 6C COMPLETO: TEMA PALE + LETRAS ORO AUTÉNTICO DE ALTO CONTRASTE -->
+<!-- ===================================================================== -->
+    .theme-toggle-btn {
+      background: rgba(184, 134, 11, 0.14); border: 1px solid var(--champagne-border); color: var(--champagne-light);
+      padding: 11px 18px; border-radius: 8px; font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: inherit; transition: all 0.25s ease;
+    }
+    .theme-toggle-btn:hover { background: var(--champagne); color: #ffffff; }
+
+    /* PALETA COLOR PALE + ORO AUTÉNTICO RÍCO Y LEGIBLE */
+    body.light-luxury {
+      --bg-body: #ebe9e4;
+      --bg-surface: #e0ddd6;
+      --bg-card: #f6f5f1;
+      --bg-card-hover: #eeece6;
+      --champagne: #b8860b;
+      --champagne-light: #9e7106;
+      --champagne-border: rgba(184, 134, 11, 0.42);
+      --text-primary: #161920;
+      --text-secondary: #3b414d;
+      --border-hairline: rgba(22, 25, 32, 0.13);
+      --shadow-elevated: 0 14px 32px rgba(22, 25, 32, 0.09);
+    }
+
+    /* Realce dorado metálico elegante para títulos y cifras en modo claro */
+    body.light-luxury .section-header h2,
+    body.light-luxury .stat-box strong,
+    body.light-luxury .slider-item h3,
+    body.light-luxury .contact-value,
+    body.light-luxury .fleet-card h2,
+    body.light-luxury .gmb-card h2,
+    body.light-luxury .brand-title span {
+      color: #a67605;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    body.light-luxury .hero h1 span {
+      color: #f3c64f;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+    }
+
+    body.light-luxury .hero-badge {
+      background: rgba(184, 134, 11, 0.22);
+      border-color: #e6b83a;
+      color: #fae18c;
+    }
+
+    body.light-luxury .fleet-card .hero-badge,
+    body.light-luxury .gmb-card .hero-badge {
+      background: rgba(184, 134, 11, 0.14);
+      border-color: #b8860b;
+      color: #8c6304;
+    }
+
+    body.light-luxury .navbar {
+      background: rgba(235, 233, 228, 0.96);
+      border-bottom: 1px solid rgba(22, 25, 32, 0.13);
+    }
+
+    body.light-luxury .nav-menu {
+      background: #ebe9e4;
+    }
+
+    body.light-luxury .dropdown-menu,
+    body.light-luxury .contact-popover {
+      background: #f6f5f1;
+      border: 1px solid rgba(184, 134, 11, 0.42);
+    }
+
+    body.light-luxury .dropdown-menu li button,
+    body.light-luxury .nav-link,
+    body.light-luxury .brand-title {
+      color: #161920;
+    }
+
+    body.light-luxury .nav-phone-pill {
+      background: rgba(184, 134, 11, 0.14);
+      color: #8c6304;
+      border-color: #b8860b;
+      font-weight: 700;
+    }
+
+    body.light-luxury .btn-whatsapp {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      border-color: #15803d;
+      color: #ffffff !important;
+      box-shadow: 0 6px 18px rgba(21, 128, 61, 0.25);
+    }
+
+    body.light-luxury .btn-whatsapp:hover {
+      background: linear-gradient(135deg, #15803d, #166534);
+    }
+
+    body.light-luxury .btn-viber {
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+      border-color: #6d28d9;
+      color: #ffffff !important;
+      box-shadow: 0 6px 18px rgba(109, 40, 217, 0.25);
+    }
+
+    body.light-luxury .btn-viber:hover {
+      background: linear-gradient(135deg, #6d28d9, #5b21b6);
+    }
+
+    body.light-luxury .info-box-luxury p,
+    body.light-luxury .slider-item p,
+    body.light-luxury .review-text,
+    body.light-luxury .district-pill,
+    body.light-luxury .google-trust-card p,
+    body.light-luxury .fleet-card p,
+    body.light-luxury .modal-box p,
+    body.light-luxury .modal-box div {
+      color: #242933 !important;
+    }
+
+    body.light-luxury .compare-table th {
+      background: rgba(184, 134, 11, 0.16);
+      color: #8c6304;
+    }
+
+    body.light-luxury .compare-table td:nth-child(2) {
+      color: #4b5260;
+    }
+
+    body.light-luxury .compare-table td:nth-child(3) {
+      color: #161920;
+      background: rgba(184, 134, 11, 0.09);
+    }
+
+    body.light-luxury .form-group label {
+      color: #1f242d;
+      font-weight: 600;
+    }
+
+    body.light-luxury .form-group input,
+    body.light-luxury .form-group select {
+      background: #ffffff;
+      border: 1px solid rgba(22, 25, 32, 0.22);
+      color: #161920;
+    }
+
+    body.light-luxury .form-group input::placeholder {
+      color: #6b7280;
+    }
+
+    body.light-luxury .btn-champagne {
+      background: linear-gradient(135deg, #c9971c, #9e7106);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(184, 134, 11, 0.28);
+    }
+
+    body.light-luxury .btn-outline {
+      background: rgba(22, 25, 32, 0.04);
+      color: #161920;
+      border-color: rgba(22, 25, 32, 0.24);
+    }
+
+    body.light-luxury .btn-outline:hover {
+      border-color: #b8860b;
+      color: #8c6304;
+    }
+
+    body.light-luxury .hero h1,
+    body.light-luxury .hero .btn-outline {
+      color: #ffffff;
+    }
+
+    body.light-luxury .hero p {
+      color: #f3f2ee;
+    }
+
+    body.light-luxury .hero .btn-outline {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    body.light-luxury footer {
+      background: #181b22;
+    }
+
+    body.light-luxury footer .footer-desc {
+      color: #cbd5e1;
+    }
+
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(6px); display: none; justify-content: center; align-items: center; padding: 20px; z-index: 2000; }
+    .modal-overlay.active { display: flex; }
+    .modal-box { background: var(--bg-card); border: 1px solid var(--champagne-border); border-radius: 16px; max-width: 600px; width: 100%; padding: 32px; position: relative; box-shadow: var(--shadow-elevated); }
+    .modal-close { position: absolute; top: 14px; right: 18px; background: none; border: none; color: var(--text-secondary); font-size: 26px; cursor: pointer; }
+    .modal-close:hover { color: var(--champagne-light); }
+
+    .floating-call-btn {
+      position: fixed; bottom: 20px; right: 20px; z-index: 1500; display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 18px; border-radius: 50px; background: linear-gradient(135deg, #c9971c, #9e7106); color: #ffffff;
+      font-weight: 700; font-size: 14px; text-decoration: none; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45); transition: transform 0.25s ease;
+    }
+    .floating-call-btn:hover { transform: translateY(-2px); }
+
+    .mobile-sticky-bar { display: none; }
+    @media (max-width: 768px) {
+      .floating-call-btn { display: none; }
+      body { padding-bottom: 66px; }
+      .mobile-sticky-bar { display: grid; grid-template-columns: repeat(3, 1fr); position: fixed; bottom: 0; left: 0; right: 0; z-index: 1800; background: #181b22; border-top: 1px solid var(--champagne-border); box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.65); }
+      .mobile-sticky-bar a { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 11px 4px; text-decoration: none; font-size: 12px; font-weight: 700; color: #f8fafc; border-right: 1px solid var(--border-hairline); }
+      .mobile-sticky-bar a:last-child { border-right: none; }
+      .mobile-sticky-bar a.msb-call { background: linear-gradient(135deg, #c9971c, #9e7106); color: #ffffff; }
+      .mobile-sticky-bar a.msb-wa { background: #15803d; color: #ffffff; }
+      .mobile-sticky-bar a.msb-viber { background: #6d28d9; color: #ffffff; }
+    }
+
+    footer { background: #040508; border-top: 1px solid var(--border-hairline); padding: 45px 0 30px; text-align: center; }
+    .footer-desc { color: var(--text-secondary); max-width: 740px; margin: 0 auto 24px; font-size: 13.5px; }
+    .footer-bottom { border-top: 1px solid var(--border-hairline); padding-top: 20px; font-size: 13px; color: #94a3b8; display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .footer-bottom a { color: #f3c64f; text-decoration: none; }
+  </style>
+</head>
+<body class="light-luxury">
+
+
+<!-- ===================================================================== -->
+<!-- BLOQUE 7 DE 20: HEADER CON LOGO SVG Y MENÚ HAMBURGUESA                -->
+<!-- ===================================================================== -->
+<header class="navbar" id="top">
+  <div class="container nav-inner">
+    <a href="#top" class="brand-wrapper" onclick="switchService('kezdolap')">
+      <svg width="54" height="46" viewBox="0 0 120 100" fill="none" xmlns="http://w3.org" aria-label="SZHYDAUTÓ Logo">
+        <path d="M12 38L60 12L108 38" stroke="#c5a059" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M24 38V45M96 38V45" stroke="#c5a059" stroke-width="3" stroke-linecap="round"/>
+        <path d="M20 68C20 62 24 58 31 57L43 45C46 42 51 40 57 40H74C80 40 85 42 89 46L98 56C104 58 107 62 107 68V75H96C96 68 90 63 84 63C78 63 72 68 72 75H48C48 68 42 63 36 63C30 63 24 68 24 75H20V68Z" fill="#141b26" stroke="#f1f5f9" stroke-width="3.2" stroke-linejoin="round"/>
+        <circle cx="36" cy="75" r="8" fill="#07090d" stroke="#c5a059" stroke-width="3.2"/>
+        <circle cx="84" cy="75" r="8" fill="#07090d" stroke="#c5a059" stroke-width="3.2"/>
+        <circle cx="94" cy="24" r="14" fill="#07090d" stroke="#c5a059" stroke-width="3"/>
+        <text x="94" y="29" text-anchor="middle" fill="#e2c588" font-family="Inter, sans-serif" font-weight="800" font-size="15">$</text>
+      </svg>
+      <div class="brand-text">
+        <span class="brand-title">SZHYD<span>AUTÓ</span></span>
+        <span class="brand-sub">Készpénzes Autófelvásárlás</span>
+      </div>
+    </a>
+
+    <a href="tel:+36203906539" class="nav-phone-pill">
+      <span class="status-dot"></span>
+      <span>0–24 Hívható: +36 20 390 6539</span>
+    </a>
+
+    <button class="hamburger-btn" id="hamburgerBtn" onclick="toggleMobileMenu(event)" aria-label="Menü megnyitása">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="nav-menu" id="navMenu">
+      <button class="nav-link active" id="nav-kezdolap" onclick="switchService('kezdolap')">Kezdőlap</button>
+
+      <div class="dropdown-container">
+        <button class="nav-link" id="boton-autoeladas" onclick="toggleDropdown(event)">Szolgáltatások ▾</button>
+        <ul id="menu-desplegable" class="dropdown-menu">
+          <li><button onclick="switchService('kezdolap', true)">Autó Felvásárlás Készpénzért</button></li>
+          <li><button onclick="switchService('autovetel')">Autóvétel Készpénzért</button></li>
+          <li><button onclick="switchService('roncsauto')">Roncsautó Felvásárlás</button></li>
+          <li><button onclick="switchService('szallitas')">Autó Szállítás (0–24)</button></li>
+        </ul>
+      </div>
+
+      <a href="#velemenyek" class="nav-link" onclick="closeAllMenus()">Vélemények</a>
+      <a href="#gyik" class="nav-link" onclick="closeAllMenus()">GYIK</a>
+
+      <div class="dropdown-container">
+        <button class="nav-link" onclick="togglePhonePopover(event)">Kapcsolat</button>
+        <div id="caja-telefono" class="contact-popover">
+          <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 6px;">Közvetlen ügyfélszolgálat (0–24):</p>
+          <a href="tel:+36203906539" style="color: var(--champagne-light); font-weight: 700; font-size: 16px; text-decoration: none; display: block; margin-bottom: 8px;">☎️ +36 20 390 6539</a>
+          <a href="#eladas" onclick="closeAllMenus()" style="font-size: 12px; color: var(--text-primary); text-decoration: underline;">Online ajánlatkérés →</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- ===================================================================== -->
+<!-- BLOQUE 8 DE 20: HERO DINÁMICO + BARRA DE CREDENCIALES                 -->
+<!-- ===================================================================== -->
+<section id="hero-banner" class="hero">
+  <div class="container">
+    <span id="hero-badge" class="hero-badge">Budapest & Pest Megye • Azonnali Készpénz 0–24</span>
+    <h1 id="hero-title">Prémium <span>Autófelvásárlás</span> & Készpénzes Fizetés</h1>
+    <p id="hero-subtitle">
+      Szeretnéd lecserélni a jelenlegi autódat, vagy egyszerűen csak azonnali készpénzre van szükséged? Küldj fotókat Viberen vagy WhatsApp-on, és akár 1 órán belül megvásároljuk járművedet!
+    </p>
+
+    <div class="hero-actions">
+      <a href="#eladas" class="btn-champagne">30 Másodperces Ajánlatkérés</a>
+      <a href="tel:+36203906539" class="btn-outline">☎️ Hívás: +36 20 390 6539</a>
+    </div>
+
+    <div class="messaging-bar">
+      <a href="https://wa.me." target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+        <span>💬 Fotók küldése WhatsApp-on</span>
+      </a>
+      <a href="viber://chat?number=%2B36203906539" class="btn-viber">
+        <span>📲 Fotók küldése Viberen</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="trust-stats-bar">
+  <div class="container stats-grid">
+    <div class="stat-box"><strong>10+ Év</strong><span>Szakmai tapasztalat az autópiacon</span></div>
+    <div class="stat-box"><strong>60 Perc</strong><span>Átlagos kiszállás Budapesten</span></div>
+    <div class="stat-box"><strong>100%</strong><span>Azonnali készpénzes kifizetés</span></div>
+    <div class="stat-box"><strong>0–24 Óra</strong><span>Teljes körű okmányirodai ügyintézés</span></div>
+  </div>
+</div>
+
+<main class="container">
+
+<!-- ===================================================================== -->
+<!-- BLOQUE 9 DE 20: VISTA 1 — KEZDŐLAP (CARRUSEL Y 4 PASOS)               -->
+<!-- ===================================================================== -->
+  <section id="panel-kezdolap" class="service-panel active">
+    <div class="section-header">
+      <h2>Miért a legokosabb döntés nekünk eladni a használt autódat?</h2>
+      <p>Kattintson a kártyákra a részletekért — teljes körű ügyintézéssel és azonnali kifizetéssel állunk rendelkezésére.</p>
+    </div>
+
+    <div class="slider-wrapper">
+      <button class="nav-arrow prev-arrow" onclick="prevSlide()" aria-label="Előző">❮</button>
+      <div class="slider-container" id="sliderContainer">
+        <div class="slider-track" id="sliderTrack">
+          <div class="slider-item">
+            <h3>⏱️ 1. Időt spórolsz: Azonnali készpénz</h3>
+            <p>Gyors helyszíni felmérés és azonnali kifizetés készpénzben vagy utalással, akár 1 órán belül...</p>
+            <span class="read-more-tag">Részletek megtekintése →</span>
+            <div class="full-text" style="display:none;">Magánszemélyeknek hetekig tart az értékesítés. Nálunk azonnal felmérjük az autó állapotát, és helyben kifizetjük készpénzben vagy azonnali utalással.</div>
+          </div>
+          <div class="slider-item">
+            <h3>📑 2. Teljes körű hivatalos ügyintézés</h3>
+            <p>A szerződéskötést és az adminisztrációt mi intézzük helyetted, rejtett buktatók nélkül...</p>
+            <span class="read-more-tag">Részletek megtekintése →</span>
+            <div class="full-text" style="display:none;">Minden hivatalos okmányt és adásvételi szerződést szakszerűen előkészítünk, így Önnek nincs adminisztrációs terhe.</div>
+          </div>
+          <div class="slider-item">
+            <h3>🛠️ 3. Állapottól független felvásárlás</h3>
+            <p>Esztétikai hibás, sokat futott, motorhibás vagy sérült járművet is reális piaci áron vásárolunk...</p>
+            <span class="read-more-tag">Részletek megtekintése →</span>
+            <div class="full-text" style="display:none;">Márkától, évjárattól és műszaki állapottól függetlenül korrekt, piaci alapú készpénzes ajánlatot adunk minden személy- és kishaszonjárműre.</div>
+          </div>
+          <div class="slider-item">
+            <h3>🛡️ 4. Nulla garanciális kockázat</h3>
+            <p>Az adásvételi aláírása után minden műszaki kockázat a miénk, nincs utólagos reklamáció...</p>
+            <span class="read-more-tag">Részletek megtekintése →</span>
+            <div class="full-text" style="display:none;">Cégünk megtekintett állapotban vásárolja meg gépjárművét, így az átadás pillanatától minden jövőbeli felelősség minket terhel.</div>
+          </div>
+        </div>
+      </div>
+      <button class="nav-arrow next-arrow" onclick="nextSlide()" aria-label="Következő">❯</button>
+    </div>
+
+    <div class="process-section">
+      <div class="section-header">
+        <h2>Hogyan zajlik az autóeladás 4 egyszerű lépésben?</h2>
+        <p>Átlátható, gyors és biztonságos folyamat az első hívástól a kifizetésig.</p>
+      </div>
+      <div class="process-grid">
+        <div class="process-step"><div class="step-number">01</div><h3>Kapcsolatfelvétel</h3><p>Hívjon minket a +36 20 390 6539 számon, küldjön fotót Viberen/WhatsApp-on, vagy töltse ki az űrlapot.</p></div>
+        <div class="process-step"><div class="step-number">02</div><h3>Díjmentes kiszállás</h3><p>Budapest és Pest megye területén ingyenesen kiszállunk és elvégezzük a helyszíni állapotfelmérést.</p></div>
+        <div class="process-step"><div class="step-number">03</div><h3>Szerződéskötés</h3><p>Hivatalos, kétoldalú adásvételi szerződést kötünk, és igény esetén a forgalomból kivonást is intézzük.</p></div>
+        <div class="process-step"><div class="step-number">04</div><h3>Azonnali kifizetés</h3><p>A vételárat azonnal, a helyszínen készpénzben vagy banki átutalással kifizetjük Önnek.</p></div>
+      </div>
+    </div>
+  </section>
+<!-- ===================================================================== -->
+<!-- BLOQUE 10 DE 20: VISTA 2 — AUTÓVÉTEL KÉSZPÉNZÉRT                      -->
+<!-- ===================================================================== -->
+  <section id="panel-autovetel" class="service-panel">
+    <div class="section-header">
+      <h2>Használt autó felvásárlás készpénzért, kedvező feltételek</h2>
+      <p>Díjmentes kiszállás és helyszíni értékbecslés Budapesten és Pest megyében.</p>
+    </div>
+    <div class="service-photo-banner"><img src="images/dinero.jpg" alt="Készpénzes autófelvásárlás azonnal"></div>
+    <div class="info-box-luxury">
+      <p>Régóta kihasználatlanul áll és csak foglalja a helyet a ház előtt, a garázsban? Szeretne végre egy újat, de eddig régi gépjárművétől nem sikerült megszabadulnia? Nem akar már a javíttatására költeni? Műszakilag már teljesen használhatatlan?</p>
+      <p style="margin-bottom: 0;">Ezekre nyújt egyszerű és gyors megoldást a <strong style="color: var(--champagne-light);">készpénzes autófelvásárlás</strong>. Ráadásul ha kéri, a forgalomból kivonást is elintézzük Ön helyett. A kiemelt márkákon túl cégünk egyéb autótípusok felvásárlásával is foglalkozik díjmentes kiszállással és értékbecsléssel. Lépjen kapcsolatba velünk!</p>
+    </div>
+  </section>
+<!-- ===================================================================== -->
+<!-- BLOQUE 11 DE 20: VISTA 3 — RONCSAUTÓ FELVÁSÁRLÁS CON FOTOS IA         -->
+<!-- ===================================================================== -->
+  <section id="panel-roncsauto" class="service-panel">
+    <div class="section-header">
+      <h2>Roncsautók, sérült járművek készpénzes felvásárlása</h2>
+      <p>Totálkáros és műszaki hibás járművek gyors elszállítása és forgalomból kivonása Budapest és Pest megye területén.</p>
+    </div>
+
+    <div class="info-box-luxury">
+      <p>
+        Totálkárt szenvedett, vagy javíthatatlan műszaki hibás személy- és kishaszon gépjárművének értékesítését és az ezzel járó ügyintézés terhét átvállaljuk Öntől!
+      </p>
+      <p>
+        A totálkáros, törött roncsok értékesítése, forgalomból való kivonása rengeteg problémával járhat! Csak körülményes procedúra után lehet túladni a számunkra használhatatlanná vált eszközön.
+      </p>
+      <p style="margin-bottom: 0; color: var(--champagne-light); font-weight: 600;">
+        Mi segítünk Önnek a roncsautó felvásárlásban! Hívjon minket mihamarabb a gyors ügyintézés érdekében: +36 20 390 6539
+      </p>
+    </div>
+
+    <div class="wreck-gallery">
+      <figure class="wreck-card" style="position: relative; margin: 0;">
+        <img src="images/autoroto.jpg" alt="Törött elejű autó felvásárlása és elszállítása Budapesten">
+        <figcaption style="position: absolute; bottom: 0; left: 0; right: 0; padding: 10px 14px; background: linear-gradient(transparent, rgba(7,9,13,0.92)); color: #e2c588; font-size: 12.5px; font-weight: 600;">
+          Karambolos &amp; sérült járművek felvásárlása
+        </figcaption>
+      </figure>
+
+      <figure class="wreck-card" style="position: relative; margin: 0;">
+        <img src="images/autoroto3.jpg" alt="Oldalsérült használt autó azonnali készpénzes felvásárlása">
+        <figcaption style="position: absolute; bottom: 0; left: 0; right: 0; padding: 10px 14px; background: linear-gradient(transparent, rgba(7,9,13,0.92)); color: #e2c588; font-size: 12.5px; font-weight: 600;">
+          Műszaki hibás &amp; lejárt műszakis autók
+        </figcaption>
+      </figure>
+
+      <figure class="wreck-card" style="position: relative; margin: 0;">
+        <img src="images/autoroto2.jpg" alt="Totálkáros gépjármű díjmentes tréleres elszállítása Pest megyében">
+        <figcaption style="position: absolute; bottom: 0; left: 0; right: 0; padding: 10px 14px; background: linear-gradient(transparent, rgba(7,9,13,0.92)); color: #e2c588; font-size: 12.5px; font-weight: 600;">
+          Díjmentes elszállítás &amp; forgalomból kivonás
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+<!-- ===================================================================== -->
+<!-- BLOQUE 12A: VISTA 4 + TABLA COMPARATIVA + MARCAS DESTACADAS           -->
+<!-- ===================================================================== -->
+  <section id="panel-szallitas" class="service-panel">
+    <div class="section-header">
+      <h2>Autószállítás Budapest és Pest megye — Országos Viszonylatban</h2>
+      <p>Kulturált, biztonságos és megbízható személyautó szállítás előre egyeztetve.</p>
+    </div>
+    <div class="service-photo-banner"><img src="images/trailer.jpg" alt="Autószállítás trélerrel Budapest és vidék"></div>
+    <div class="info-box-luxury">
+      <p>Nemcsak autómentést, hanem előre egyeztetett autószállítást is vállalok Budapest és vidéki városok között. Ha használt autót vásárolt, szervizbe kell szállítani a járművet, vagy egyszerűen nem szeretné saját lábon elhozni autóját, számíthat rám.</p>
+      <p style="margin-bottom: 0;">Személyautók szállítását kulturált, biztonságos és megbízható módon végzem Budapest–vidék és vidék–Budapest viszonylatban egyaránt. <span style="color: var(--text-secondary);">Fontos információ, hogy munkagépek, mezőgazdasági gépek és teherautók szállítását nem vállalom.</span></p>
+    </div>
+  </section>
+</main>
+
+<section class="compare-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Magáneladás vs. SZHYDAUTÓ Készpénzes Felvásárlás</h2>
+      <p>Nézze meg, miért választják ügyfeleink a közvetlen, azonnali értékesítést a hetekig tartó hirdetés helyett.</p>
+    </div>
+
+    <div class="compare-table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Szempont</th>
+            <th>Magáneladás (Hirdetési portálokon)</th>
+            <th>SZHYDAUTÓ (Azonnali vétel)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Eladási idő</td><td>Átlagosan 4–6 hét várakozás</td><td>✅ Akár 60 percen belül készpénz</td></tr>
+          <tr><td>Alkudozás és telefonok</td><td>Tucatnyi komolytalan érdeklődő</td><td>✅ Egyetlen korrekt, helyszíni ajánlat</td></tr>
+          <tr><td>Garancia / Szavatosság</td><td>Jogi felelősség a rejtett hibákért</td><td>✅ 0% kockázat — megtekintett állapotban</td></tr>
+          <tr><td>Műszaki állapot</td><td>Csak hibátlan autót keresnek</td><td>✅ Hibásan, sérülten, lejárt műszakival is</td></tr>
+          <tr><td>Hivatalos ügyintézés</td><td>Önnek kell intéznie minden papírt</td><td>✅ Teljes szerződéskötés és kivonás</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="brands-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Kiemelt Márkáink — Bármilyen Típust Megvásárolunk</h2>
+      <p>Kattintson autója márkájára, és máris előkészítjük az ajánlatkérő űrlapot!</p>
+    </div>
+
+    <div class="brands-grid">
+      <button type="button" class="brand-chip" onclick="selectBrand('Suzuki')">Suzuki felvásárlás</button>
+      <button type="button" class="brand-chip" onclick="selectBrand('Opel')">Opel felvásárlás</button>
+      <button type="button" class="brand-chip" onclick="selectBrand('Ford')">Ford felvásárlás</button>
+      <button type="button" class="brand-chip" onclick="selectBrand('Volkswagen')">Volkswagen</button>
+      <button type="button" class="brand-chip" onclick="selectBrand('Škoda')">Škoda felvásárlás</button>
+      <button type="button" class="brand-chip" onclick="selectBrand('Toyota')">Toyota felvásárlás</button>
+      <button type="button" class="brand-chip" onclick="selectBrand('Renault')">Renault</button>
+      <button type="button" class="brand-chip" onclick="selectBrand('BMW')">BMW felvásárlás</button>
+      <button type="button" class="brand-chip" onclick="selectBrand('Audi')">Audi felvásárlás</button>
+      <button type="button" class="brand-chip" onclick="selectBrand('Mercedes-Benz')">Mercedes-Benz</button>
+      <button type="button" class="brand-chip" onclick="selectBrand('Peugeot')">Peugeot</button>
+      <button type="button" class="brand-chip" onclick="selectBrand('Kia / Hyundai')">Kia / Hyundai</button>
+    </div>
+  </div>
+</section>
+<!-- ===================================================================== -->
+<!-- BLOQUE 12B: CALCULADORA ORIENTATIVA + FLOTAS Y EMPRESAS               -->
+<!-- ===================================================================== -->
+<section class="calc-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Előzetes Árbecslő Kalkulátor</h2>
+      <p>Válassza ki autója jellemzőit, és továbbítsa egy kattintással az ajánlatkérő űrlapra!</p>
+    </div>
+
+    <div class="calc-card">
+      <div class="calc-grid">
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="calc-year">Gyártási évjárat</label>
+          <select id="calc-year">
+            <option value="2020–2026">2020 – 2026</option>
+            <option value="2015–2019" selected>2015 – 2019</option>
+            <option value="2010–2014">2010 – 2014</option>
+            <option value="2005–2009">2005 – 2009</option>
+            <option value="2004 vagy régebbi">2004 vagy régebbi</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="calc-cond">Műszaki állapot</label>
+          <select id="calc-cond">
+            <option value="Hibátlan, üzemképes">Hibátlan, üzemképes</option>
+            <option value="Esztétikai hibás / Karcos">Esztétikai hibás / Karcos</option>
+            <option value="Motor- vagy váltóhibás">Motor- vagy váltóhibás</option>
+            <option value="Törött / Totálkáros">Törött / Totálkáros</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="calc-mot">Műszaki vizsga</label>
+          <select id="calc-mot">
+            <option value="Érvényes műszakival">Érvényes műszakival</option>
+            <option value="Lejárt műszakival">Lejárt műszakival</option>
+            <option value="Forgalomból kivont">Forgalomból kivont</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="button" class="btn-champagne" style="width: 100%;" onclick="applyCalculatorToForm()">
+        Becslés Kérése Ezekkel az Adatokkal →
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="fleet-section">
+  <div class="container">
+    <div class="fleet-card">
+      <div>
+        <span class="hero-badge" style="margin-bottom: 12px;">Vállalkozásoknak & KKV-knak</span>
+        <h2 style="font-size: clamp(1.65rem, 2.8vw, 2.25rem); color: var(--champagne-light); margin-bottom: 12px;">
+          Flotta és Céges Autófelvásárlás
+        </h2>
+        <p style="color: #cbd5e1; font-size: 15px; line-height: 1.75; margin-bottom: 0;">
+          Cégautóját vagy teljes kishaszonjármű-flottáját cseréli le? Akár több személyautó és kisteherautó egyidejű, gyors felvásárlását is vállaljuk Budapesten és Pest megyében, hivatalos számlázással és azonnali banki átutalással.
+        </p>
+      </div>
+      <div style="text-align: center;">
+        <a href="#eladas" class="btn-champagne" style="display: inline-block; width: 100%; margin-bottom: 12px;" onclick="selectFleetService()">
+          Céges Flotta Ajánlatkérés
+        </a>
+        <a href="tel:+36203906539" class="btn-outline" style="display: inline-block; width: 100%;">
+          ☎️ Közvetlen Vonal: +36 20 390 6539
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- BLOQUE 13 DE 20: TESTIMONIOS REALES DE CLIENTES (VÉLEMÉNYEK)          -->
+<!-- ===================================================================== -->
+<section id="velemenyek" class="reviews-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Ügyfeleink Mondták Rólunk</h2>
+      <p>Valós visszajelzések budapesti és Pest megyei autóeladóktól.</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">„Telefonos egyeztetés után 50 percen belül kiérkeztek Újpestre. Korrekt árat adtak a 2013-as Ford Focusomért, a papírmunkát helyben megírtuk és azonnal készpénzben fizettek.”</p>
+        <div class="review-author">Kovács Gábor — Budapest IV. kerület (Újpest)</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">„Motorhibás autómat magánszemélynek hetekig nem tudtam eladni. Viberen küldtem nekik 4 fotót, még aznap elszállították trélerrel Dunakesziről, minden gond nélkül.”</p>
+        <div class="review-author">Szabó Eszter — Dunakeszi</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">„Nagyon korrekt, udvarias csapat. Nem alkudoztak feleslegesen a helyszínen, pontosan annyit fizettek, amennyiben telefonon megállapodtunk. Ajánlom mindenkinek!”</p>
+        <div class="review-author">Tóth László — Budapest XIV. kerület (Zugló)</div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===================================================================== -->
+<!-- BLOQUE 14 DE 20: PREGUNTAS FRECUENTES INTERACTIVAS (GYIK)             -->
+<!-- ===================================================================== -->
+<section id="gyik" class="faq-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Gyakran Ismételt Kérdések (GYIK)</h2>
+      <p>Minden fontos információ az autóeladás, a szükséges okmányok és a kifizetés menetéről.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Lejárt műszakival vagy műszaki hibásan is megvásárolják az autót?<span>+</span></button>
+        <div class="faq-answer">Igen! Lejárt műszaki vizsgával, motorhibásan, váltóhibásan, esztétikai sérülésekkel vagy akár totálkáros állapotban is felvásárolunk személy- és kishaszonjárműveket, díjmentes tréleres elszállítással.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Milyen iratok szükségesek az autó eladásához?<span>+</span></button>
+        <div class="faq-answer">Az adásvételhez a forgalmi engedély, a törzskönyv (amennyiben kiállításra került), valamint az Ön személyi igazolványa, lakcímkártyája és adókártyája szükséges. Minden szerződést mi hozunk.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Hogyan történik a kifizetés, és mennyi időt vesz igénybe?<span>+</span></button>
+        <div class="faq-answer">A helyszíni állapotfelmérés után azonnal, egy összegben készpénzben vagy azonnali banki átutalással fizetünk. A teljes folyamat jellemzően 30–60 perc alatt lezajlik.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">A forgalomból való kivonást is elintézik roncsautó esetén?<span>+</span></button>
+        <div class="faq-answer">Igen, sérült vagy használhatatlan gépjárművek esetén teljes körűen segítünk a hivatalos adásvételi és a forgalomból történő kivonás ügyintézésében is, hogy Önnek ne legyen vele teendője.</div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===================================================================== -->
+<!-- BLOQUE 15A COMPLETO: CHECKLIST VISUAL DE DOCUMENTOS NECESARIOS        -->
+<!-- ===================================================================== -->
+<section id="dokumentumok" class="docs-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Mit Készítsen Elő az Autóeladáshoz?</h2>
+      <p>Nincs bonyolult papírmunka — mindössze erre a 4 alapvető dokumentumra lesz szükség az azonnali kifizetéshez.</p>
+    </div>
+
+    <div class="docs-grid">
+      <div class="doc-card">
+        <div class="doc-icon">📄</div>
+        <h3>1. Forgalmi engedély</h3>
+        <p>A jármű érvényes vagy lejárt forgalmi engedélye. Ha ideiglenesen ki van vonva, annak igazolása.</p>
+      </div>
+
+      <div class="doc-card">
+        <div class="doc-icon">📘</div>
+        <h3>2. Törzskönyv</h3>
+        <p>A tulajdonjogot igazoló törzskönyv (amennyiben a járműhöz kiállításra került).</p>
+      </div>
+
+      <div class="doc-card">
+        <div class="doc-icon">🪪</div>
+        <h3>3. Személyi iratok</h3>
+        <p>Személyi igazolvány, lakcímkártya és adókártya (céges autó esetén cégkivonat és aláírási címpéldány).</p>
+      </div>
+
+      <div class="doc-card">
+        <div class="doc-icon">✍️</div>
+        <h3>4. Adásvételi szerződés</h3>
+        <p><strong style="color: var(--champagne-light);">Ezt mi hozzuk!</strong> Hivatalos, kétoldalú gépjármű adásvételi szerződést készítünk a helyszínen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===================================================================== -->
+<!-- BLOQUE 15B COMPLETO: COBERTURA LOCAL + GOOGLE MAPS & CÓDIGO QR        -->
+<!-- ===================================================================== -->
+<section class="local-seo-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Gyors Kiszállás Budapesten és Pest Megyében</h2>
+      <p>Akár 60 percen belül a helyszínen vagyunk díjmentes állapotfelméréssel és azonnali készpénzes fizetéssel.</p>
+    </div>
+    <div class="districts-grid">
+      <span class="district-pill">📍 Budapest IV. kerület (Újpest)</span>
+      <span class="district-pill">📍 Budapest XIV. kerület (Zugló)</span>
+      <span class="district-pill">📍 Budapest X. kerület (Kőbánya)</span>
+      <span class="district-pill">📍 Budapest XXI. kerület (Csepel)</span>
+      <span class="district-pill">📍 Érd</span>
+      <span class="district-pill">📍 Dunakeszi</span>
+      <span class="district-pill">📍 Gödöllő</span>
+      <span class="district-pill">📍 Budaörs</span>
+      <span class="district-pill">📍 Pest megye teljes területe</span>
+    </div>
+
+    <div class="gmb-card">
+      <div>
+        <span class="hero-badge" style="margin-bottom: 12px;">Helyi Jelenlét • Budapest (Újpest) & Pest Megye</span>
+        <h2 style="font-size: clamp(1.65rem, 2.8vw, 2.25rem); color: var(--champagne-light); margin-bottom: 12px;">
+          Találjon Meg Minket a Google Térképen (0–24)
+        </h2>
+        <p style="color: var(--text-secondary); font-size: 15px; line-height: 1.75; margin-bottom: 18px;">
+          Központi indulási pontunk <strong>Budapest IV. kerületében (Újpest)</strong> található, innen indulunk akár 30–60 percen belül Budapest minden kerületébe és Pest megye településeire. Tekintse meg Google Cégprofilunkat, vagy olvassa be a QR-kódot az értékeléshez!
+        </p>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="btn-champagne">
+            📍 Megnyitás Google Térképen
+          </a>
+          <button type="button" class="theme-toggle-btn" onclick="toggleLuxuryTheme()" id="themeToggleBtn">
+            ☀️ Világos Elegáns Nézet Kipróbálása
+          </button>
+        </div>
+      </div>
+
+      <div class="qr-box">
+        <img src="https://qrserver.com" alt="QR kód Google értékeléshez">
+        <span>Olvassa be telefonjával a 5★ Google értékeléshez!</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- BLOQUE 16 COMPLETO: FORMULARIO 30S + ESCUDO ANTI-SPAM                 -->
+<!-- ===================================================================== -->
+<section id="eladas" class="contact-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Gyors Értékbecslés 30 Másodperc Alatt</h2>
+      <p>Adja meg autója alapadatait, vagy küldjön képeket közvetlenül Viberen / WhatsApp-on a még gyorsabb ajánlatért!</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card-info">
+        <div class="contact-item">
+          <div class="contact-label">0–24 Hívható Ügyfélszolgálat</div>
+          <a href="tel:+36203906539" class="contact-value">+36 20 390 6539</a>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">Gyors fotóküldés telefonról</div>
+          <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px;">
+            <a href="https://wa.me." target="_blank" rel="noopener noreferrer" class="btn-whatsapp" style="justify-content: center;">💬 WhatsApp Üzenet & Fotók</a>
+            <a href="viber://chat?number=%2B36203906539" class="btn-viber" style="justify-content: center;">📲 Viber Üzenet & Fotók</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">Hivatalos E-mail cím</div>
+          <a href="mailto:autovasarlas24h@gmail.com" class="contact-value" style="font-size: 16.5px;">autovasarlas24h@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <form id="my-form" action="https://formspree.io" method="POST">
+          <!-- Campo oculto anti-bots (Honeypot) -->
+          <input type="text" name="_gotcha" style="display:none !important" tabindex="-1" autocomplete="off">
+
+          <div class="form-row-2">
+            <div class="form-group"><label for="f-nombre">Az Ön neve *</label><input type="text" id="f-nombre" name="nombre" placeholder="Pl. Nagy János" required></div>
+            <div class="form-group"><label for="f-telefono">Telefonszáma *</label><input type="tel" id="f-telefono" name="telefono" placeholder="+36 20 ..." required></div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group"><label for="f-email">Az Ön email címe *</label><input type="email" id="f-email" name="email" placeholder="pelda@email.hu" required></div>
+            <div class="form-group">
+              <label for="f-servicio">Igényelt szolgáltatás</label>
+              <select id="f-servicio" name="servicio">
+                <option value="Autó Felvásárlás Készpénzért">Autó Felvásárlás Készpénzért</option>
+                <option value="Autóvétel Készpénzért">Autóvétel Készpénzért</option>
+                <option value="Roncsautó Felvásárlás">Roncsautó Felvásárlás</option>
+                <option value="Autó Szállítás">Autó Szállítás</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group"><label for="f-vehiculo">Autó márkája, típusa és évjárata *</label><input type="text" id="f-vehiculo" name="vehiculo" placeholder="pl. Ford Focus 1.6 TDCi, 2015" required></div>
+
+          <div class="optional-divider">Opcionális adatok a pontosabb árajánlathoz:</div>
+          <div class="form-row-2">
+            <div class="form-group"><label for="f-km">Km óra állás (opcionális)</label><input type="text" id="f-km" name="kilometraje" placeholder="pl. 185 000 km"></div>
+            <div class="form-group">
+              <label for="f-muszaki">Műszaki érvényesség (opcionális)</label>
+              <select id="f-muszaki" name="muszaki_ervenyesseg">
+                <option value="Nem megadott">Válasszon állapotot...</option>
+                <option value="Érvényes műszakival">Érvényes műszakival</option>
+                <option value="Lejárt műszakival">Lejárt műszakival</option>
+                <option value="Műszaki hibás / Sérült">Műszaki hibás / Sérült</option>
+                <option value="Totálkáros / Roncs">Totálkáros / Roncs</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group"><label for="f-iranyar">Elképzelt irányár Ft-ban (opcionális)</label><input type="text" id="f-iranyar" name="iranyar" placeholder="pl. 1 450 000 Ft"></div>
+          <button type="submit" class="btn-champagne" style="width: 100%; font-size: 15.5px;">Ingyenes Készpénzes Ajánlat Kérése</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- BLOQUE 17 COMPLETO: MODALES, BARRA MÓVIL Y FOOTER CON ICONO FACEBOOK  -->
+<!-- ===================================================================== -->
+<div class="modal-overlay" id="textModal" onclick="closeModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()" aria-label="Bezárás">&times;</button>
+    <h3 id="modalTitle" style="color: var(--champagne-light); font-size: 24px; margin-bottom: 14px;"></h3>
+    <p id="modalBody" style="color: #e2e8f0; font-size: 15.5px; line-height: 1.75;"></p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="legalModal" onclick="closeLegalModal()">
+  <div class="modal-box" style="max-width: 680px; max-height: 85vh; overflow-y: auto;" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeLegalModal()" aria-label="Bezárás">&times;</button>
+    <h3 id="legalTitle" style="color: var(--champagne-light); font-size: 24px; margin-bottom: 16px;"></h3>
+    <div id="legalBody" style="color: #cbd5e1; font-size: 14px; line-height: 1.75;"></div>
+  </div>
+</div>
+
+<a href="tel:+36203906539" class="floating-call-btn" aria-label="Azonnali hívás"><span>☎️</span><span>Hívás 0–24</span></a>
+
+<div class="mobile-sticky-bar" aria-label="Gyors kapcsolatfelvétel">
+  <a href="tel:+36203906539" class="msb-call" onclick="trackLead('phone_mobile')"><span>☎️ Hívás 0–24</span></a>
+  <a href="https://wa.me." target="_blank" rel="noopener noreferrer" class="msb-wa" onclick="trackLead('whatsapp_mobile')"><span>💬 WhatsApp</span></a>
+  <a href="viber://chat?number=%2B36203906539" class="msb-viber" onclick="trackLead('viber_mobile')"><span>📲 Viber</span></a>
+</div>
+
+<footer id="pie-pagina">
+  <div class="container">
+    <p class="footer-desc">
+      <strong>SZHYDAUTÓ</strong> (szhydautó.hu) – Cégünk használt autók azonnali készpénzes felvásárlásával foglalkozik Budapest és Pest megye területén. Szolgáltatásaink közé tartozik a hibás, törött, idős és roncsautók felvásárlása, valamint a forgalomból való kivonás és az autók díjmentes elszállítása.
+    </p>
+    <div class="footer-bottom">
+      <span>© Copyright 2026 SZHYDAUTÓ • szhydautó.hu</span><span>|</span>
+      <a href="javascript:void(0)" onclick="openLegalModal('impresszum')">Impresszum</a><span>|</span>
+      <a href="javascript:void(0)" onclick="openLegalModal('adatvedelem')">Adatkezelési tájékoztató</a><span>|</span>
+      <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 7px; font-weight: 600;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2" xmlns="http://w3.org" aria-hidden="true" style="background: #ffffff; border-radius: 4px; padding: 1px;">
+          <path d="M22 12C22 6.477 17.523 2 12 2S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+        </svg>
+        <span>Facebook</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ===================================================================== -->
+<!-- BLOQUE 18 DE 20: JS — SERVICIOS, HAMBURGUESA, GYIK Y LEGALES          -->
+<!-- ===================================================================== -->
+<script>
+  const serviceConfig = {
+    kezdolap: {
+      badge: "Budapest & Pest Megye • Azonnali Készpénz 0–24",
+      title: 'Prémium <span>Autófelvásárlás</span> & Készpénzes Fizetés',
+      subtitle: "Szeretnéd lecserélni a jelenlegi autódat, vagy egyszerűen csak azonnali készpénzre van szükséged? Küldj fotókat Viberen vagy WhatsApp-on, és akár 1 órán belül megvásároljuk járművedet!",
+      image: "images/hero-budapest.jpg",
+      selectValue: "Autó Felvásárlás Készpénzért"
+    },
+    autovetel: {
+      badge: "Készpénzes Autóvétel • Díjmentes Kiszállás",
+      title: 'Használt autó felvásárlás <span>készpénzért</span>, kedvező feltételek',
+      subtitle: "Díjmentes helyszíni értékbecslés és azonnali kifizetés, akár a forgalomból való kivonás teljes ügyintézésével együtt.",
+      image: "images/dinero.jpg",
+      selectValue: "Autóvétel Készpénzért"
+    },
+    roncsauto: {
+      badge: "Totálkáros & Sérült Járművek • 0–24",
+      title: '<span>Roncsautó</span> Felvásárlás Budapest és Pest megye',
+      subtitle: "Totálkárt szenvedett vagy javíthatatlan műszaki hibás gépjárművének értékesítését és forgalomból kivonását teljes körűen átvállaljuk.",
+      image: "images/rot.jpg",
+      selectValue: "Roncsautó Felvásárlás"
+    },
+    szallitas: {
+      badge: "Budapest – Vidék • Biztonságos Tréler",
+      title: '<span>Autószállítás</span> Budapest és Pest megye',
+      subtitle: "Előre egyeztetett, kulturált és biztonságos személyautó szállítás Budapest és vidéki városok között.",
+      image: "images/trailer.jpg",
+      selectValue: "Autó Szállítás"
+    }
+  };
+
+  function toggleMobileMenu(e) {
+    e.stopPropagation();
+    document.getElementById("hamburgerBtn").classList.toggle("active");
+    document.getElementById("navMenu").classList.toggle("mobile-open");
+  }
+
+  function toggleFaq(btn) {
+    const item = btn.closest(".faq-item");
+    if (item) item.classList.toggle("open");
+  }
+
+  function switchService(key, scrollToForm = false) {
+    const cfg = serviceConfig[key];
+    if (!cfg) return;
+    document.getElementById("hero-banner").style.backgroundImage = `linear-gradient(180deg, rgba(7, 9, 13, 0.72) 0%, rgba(7, 9, 13, 0.95) 100%), url('${cfg.image}')`;
+    document.getElementById("hero-badge").textContent = cfg.badge;
+    document.getElementById("hero-title").innerHTML = cfg.title;
+    document.getElementById("hero-subtitle").textContent = cfg.subtitle;
+    document.querySelectorAll(".service-panel").forEach(p => p.classList.remove("active"));
+    document.getElementById("panel-" + key)?.classList.add("active");
+    const select = document.getElementById("f-servicio");
+    if (select) select.value = cfg.selectValue;
+    closeAllMenus();
+    if (scrollToForm) document.getElementById("eladas").scrollIntoView({ behavior: "smooth" });
+    else window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function toggleDropdown(e) { e.stopPropagation(); document.getElementById("caja-telefono")?.classList.remove("open"); document.getElementById("menu-desplegable")?.classList.toggle("open"); }
+  function togglePhonePopover(e) { e.stopPropagation(); document.getElementById("menu-desplegable")?.classList.remove("open"); document.getElementById("caja-telefono")?.classList.toggle("open"); }
+  function closeAllMenus() {
+    document.getElementById("menu-desplegable")?.classList.remove("open");
+    document.getElementById("caja-telefono")?.classList.remove("open");
+    document.getElementById("navMenu")?.classList.remove("mobile-open");
+    document.getElementById("hamburgerBtn")?.classList.remove("active");
+  }
+  document.addEventListener("click", closeAllMenus);
+  document.getElementById("navMenu")?.addEventListener("click", e => e.stopPropagation());
+
+  function openLegalModal(type) {
+    const titleEl = document.getElementById("legalTitle");
+    const bodyEl = document.getElementById("legalBody");
+    if (type === "impresszum") {
+      titleEl.innerText = "Impresszum — Szolgáltató adatai";
+      bodyEl.innerHTML = `<p style="margin-bottom:10px;"><strong>Weboldal neve:</strong> SZHYDAUTÓ (https://szhydautó.hu)</p><p style="margin-bottom:10px;"><strong>Üzemeltető / Partner cég:</strong> Fényes-autó Kft.</p><p style="margin-bottom:10px;"><strong>Működési terület:</strong> Budapest és Pest megye, Magyarország</p><p style="margin-bottom:10px;"><strong>Telefonszám (0–24):</strong> +36 20 390 6539</p><p style="margin-bottom:10px;"><strong>E-mail cím:</strong> autovasarlas24h@gmail.com</p><p><strong>Tevékenységi kör:</strong> Használt személy- és kishaszonjárművek készpénzes felvásárlása, roncsautó felvásárlás, belföldi autószállítás.</p>`;
+    } else {
+      titleEl.innerText = "Adatkezelési Tájékoztató (GDPR)";
+      bodyEl.innerHTML = `<p style="margin-bottom:10px;"><strong>1. Az adatkezelés célja:</strong> Az ajánlatkérő űrlapon megadott adatokat kizárólag árajánlat adása és kapcsolatfelvétel céljából kezeljük.</p><p style="margin-bottom:10px;"><strong>2. Jogalap:</strong> Az érintett önkéntes hozzájárulása (EU 2016/679 GDPR 6. cikk (1) a) pont).</p><p style="margin-bottom:10px;"><strong>3. Adatbiztonság:</strong> Adatait harmadik félnek marketing célból nem adjuk át.</p><p><strong>4. Érintetti jogok:</strong> Adattörlés kérhető az <strong>autovasarlas24h@gmail.com</strong> címen.</p>`;
+    }
+    document.getElementById("legalModal").classList.add("active");
+  }
+  function closeLegalModal() { document.getElementById("legalModal").classList.remove("active"); }
+</script>
+<!-- ===================================================================== -->
+<!-- BLOQUE 19A COMPLETO: MARCAS, CALCULADORA, TEMA CLARO Y ANALÍTICA      -->
+<!-- ===================================================================== -->
+<script>
+  function toggleLuxuryTheme() {
+    document.body.classList.toggle("light-luxury");
+    const btn = document.getElementById("themeToggleBtn");
+    if (btn) {
+      btn.textContent = document.body.classList.contains("light-luxury")
+        ? "🌙 Sötét Prémium Nézet"
+        : "☀️ Világos Elegáns Nézet Kipróbálása";
+    }
+  }
+
+  function selectBrand(brandName) {
+    const input = document.getElementById("f-vehiculo");
+    if (input) {
+      input.value = brandName + " ";
+      input.focus();
+    }
+    document.getElementById("eladas").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function applyCalculatorToForm() {
+    const year = document.getElementById("calc-year").value;
+    const cond = document.getElementById("calc-cond").value;
+    const mot = document.getElementById("calc-mot").value;
+
+    const vehInput = document.getElementById("f-vehiculo");
+    const motSelect = document.getElementById("f-muszaki");
+
+    if (vehInput) {
+      vehInput.value = `Évjárat: ${year} | Állapot: ${cond}`;
+    }
+    if (motSelect) {
+      for (let opt of motSelect.options) {
+        if (opt.value.includes(mot.split(" ")[0])) {
+          motSelect.value = opt.value;
+          break;
+        }
+      }
+    }
+    document.getElementById("eladas").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function selectFleetService() {
+    const vehInput = document.getElementById("f-vehiculo");
+    if (vehInput && !vehInput.value) {
+      vehInput.value = "Céges autó / Flotta értékesítés: ";
+    }
+  }
+
+  function trackLead(channel) {
+    if (typeof gtag === "function") {
+      gtag("event", "generate_lead", { event_category: "contact", event_label: channel });
+    }
+  }
+<!-- ===================================================================== -->
+<!-- BLOQUE 19B COMPLETO: CARRUSEL INFINITO, TÁCTIL Y FORMULARIO           -->
+<!-- ===================================================================== -->
+  const container = document.getElementById("sliderContainer");
+  const track = document.getElementById("sliderTrack");
+  const modal = document.getElementById("textModal");
+  const originalItems = track.querySelectorAll(".slider-item");
+  const totalOriginals = originalItems.length;
+  originalItems.forEach(item => { track.insertBefore(item.cloneNode(true), track.firstChild); track.appendChild(item.cloneNode(true)); });
+
+  let index = totalOriginals, sliderInterval, isTransitioning = false, touchStartX = 0;
+  function updateSliderPosition(animate = true) {
+    const isMobile = window.innerWidth <= 768;
+    track.style.transition = animate ? "transform 0.5s cubic-bezier(0.25, 1, 0.5, 1)" : "none";
+    track.style.transform = isMobile ? `translateX(calc(-${index * 88}% - ${index * 24}px + 6%))` : `translateX(calc(-${index * 50}% - ${index * 12}px))`;
+  }
+  track.addEventListener("transitionend", () => {
+    isTransitioning = false;
+    if (index >= totalOriginals * 2) { index = totalOriginals; updateSliderPosition(false); }
+    if (index < totalOriginals) { index = (totalOriginals * 2) - 1; updateSliderPosition(false); }
+  });
+  function startSlider() { sliderInterval = setInterval(nextSlideAction, 4500); }
+  function stopSlider() { clearInterval(sliderInterval); }
+  function nextSlideAction() { if (isTransitioning) return; isTransitioning = true; index++; updateSliderPosition(true); }
+  function nextSlide() { stopSlider(); nextSlideAction(); startSlider(); }
+  function prevSlide() { if (isTransitioning) return; stopSlider(); isTransitioning = true; index--; updateSliderPosition(true); startSlider(); }
+
+  container.addEventListener("touchstart", e => { stopSlider(); touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+  container.addEventListener("touchend", e => {
+    const diff = e.changedTouches[0].screenX - touchStartX;
+    if (diff < -40) nextSlideAction();
+    else if (diff > 40 && !isTransitioning) { isTransitioning = true; index--; updateSliderPosition(true); }
+    startSlider();
+  }, { passive: true });
+
+  track.addEventListener("click", e => {
+    const item = e.target.closest(".slider-item");
+    if (!item) return;
+    stopSlider();
+    document.getElementById("modalTitle").innerText = item.querySelector("h3").innerText;
+    document.getElementById("modalBody").innerText = item.querySelector(".full-text").innerText;
+    modal.classList.add("active");
+  });
+  function closeModal() { modal.classList.remove("active"); startSlider(); }
+  window.addEventListener("resize", () => { stopSlider(); index = totalOriginals; updateSliderPosition(false); startSlider(); });
+  updateSliderPosition(false); startSlider();
+
+  const form = document.getElementById("my-form");
+  if (form) {
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
+      const data = new FormData(event.target);
+      try {
+        const response = await fetch(event.target.action, { method: form.method, body: data, headers: { "Accept": "application/json" } });
+        if (response.ok) {
+          trackLead("form_submit");
+          alert("¡Sikerült küldeni! Munkatársunk hamarosan keresni fogja.");
+          form.reset();
+        } else {
+          alert("Hiba történt a küldés során. Kérjük, hívjon minket telefonon!");
+        }
+      } catch (error) {
+        alert("Kapcsolati hiba történt. Kérjük, próbálja újra!");
+      }
+    });
+  }
+</script>
+
+<!-- ===================================================================== -->
+<!-- BLOQUE 20A COMPLETO: PROTECCIÓN ANTI-COPIA, IMÁGENES Y ATAJOS         -->
+<!-- ===================================================================== -->
+<style>
+  body {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+  input, select, textarea {
+    -webkit-user-select: text !important;
+    -moz-user-select: text !important;
+    -ms-user-select: text !important;
+    user-select: text !important;
+  }
+  img {
+    -webkit-user-drag: none;
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  document.addEventListener("contextmenu", function(e) {
+    if (e.target.tagName !== "INPUT" && e.target.tagName !== "TEXTAREA") {
+      e.preventDefault();
+    }
+  });
+
+  document.addEventListener("keydown", function(e) {
+    const isInput = e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA";
+    if (e.key === "F12") {
+      e.preventDefault();
+      return false;
+    }
+    if ((e.ctrlKey || e.metaKey) && ["u", "s", "p"].includes(e.key.toLowerCase())) {
+      e.preventDefault();
+      return false;
+    }
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && ["i", "j", "c"].includes(e.key.toLowerCase())) {
+      e.preventDefault();
+      return false;
+    }
+    if (!isInput && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "c") {
+      e.preventDefault();
+      return false;
+    }
+  });
+</script>
+<!-- ===================================================================== -->
+<!-- BLOQUE 20B COMPLETO: SCHEMA.ORG SEO LOCAL + FAQ Y CIERRE HTML         -->
+<!-- ===================================================================== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AutoDealer",
+      "name": "SZHYDAUTÓ",
+      "url": "https://xn--szhydaut-23a.hu",
+      "image": "https://xn--szhydaut-23a.hu",
+      "telephone": "+36203906539",
+      "email": "autovasarlas24h@gmail.com",
+      "openingHours": "Mo-Su 00:00-23:59",
+      "priceRange": "$$",
+      "address": { "@type": "PostalAddress", "addressLocality": "Budapest", "addressRegion": "Pest megye", "addressCountry": "HU" },
+      "areaServed": ["Budapest", "Újpest", "Zugló", "Kőbánya", "Csepel", "Érd", "Dunakeszi", "Gödöllő", "Budaörs", "Pest megye"]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Lejárt műszakival vagy műszaki hibásan is megvásárolják az autót?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Igen! Lejárt műszaki vizsgával, motorhibásan, váltóhibásan, esztétikai sérülésekkel vagy akár totálkáros állapotban is felvásárolunk személy- és kishaszonjárműveket, díjmentes tréleres elszállítással." }
+        },
+        {
+          "@type": "Question",
+          "name": "Milyen iratok szükségesek az autó eladásához?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Az adásvételhez a forgalmi engedély, a törzskönyv, valamint az Ön személyi igazolványa, lakcímkártyája és adókártyája szükséges. Minden szerződést mi hozunk." }
+        },
+        {
+          "@type": "Question",
+          "name": "Hogyan történik a kifizetés, és mennyi időt vesz igénybe?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A helyszíni állapotfelmérés után azonnal, egy összegben készpénzben vagy azonnali banki átutalással fizetünk. A teljes folyamat jellemzően 30–60 perc alatt lezajlik." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+</body>
+</html>
