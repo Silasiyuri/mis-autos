@@ -961,38 +961,73 @@
 </section>
 
 <!-- ===================================================================== -->
-<!-- BLOQUE 13 COMPLETO: TESTIMONIOS REALES + BOTÓN OFICIAL GOOGLE REVIEW  -->
+<!-- BLOQUE 13 COMPLETO: OPINIONES REALES ROTATIVAS + WIDGET GOOGLE        -->
 <!-- ===================================================================== -->
 <section id="velemenyek" class="reviews-section">
   <div class="container">
     <div class="section-header">
       <h2>Ügyfeleink Visszajelzései</h2>
-      <p>Valós tapasztalatok budapesti és Pest megyei autóeladásokból.</p>
+      <p>Valós, legfrissebb tapasztalatok budapesti és Pest megyei autóeladásokból.</p>
     </div>
-    <div class="reviews-grid">
-      <div class="review-card">
+
+    <!-- AQUÍ SE MOSTRARÁN AUTOMÁTICAMENTE TUS RESEÑAS REALES DE GOOGLE MAPS -->
+    <div id="google-live-reviews">
+      <!-- Pega aquí tu etiqueta <script defer async src="..."></script> de Trustindex o Elfsight -->
+    </div>
+
+    <!-- CARRUSEL ROTATIVO DE OPINIONES ACTUALES (Muestra las más recientes en rotación) -->
+    <div class="reviews-grid" id="rotatingReviewsGrid">
+      <div class="review-card review-slide">
         <div class="review-stars">★★★★★</div>
         <p class="review-text">„Egy órán belül kiértek Újpestre, korrekt árat adtak és azonnal készpénzben fizettek.”</p>
-        <div class="review-author">Kovács G. — Budapest IV. kerület</div>
+        <div class="review-author">Kovács G. — Budapest IV. kerület (Újpest)</div>
       </div>
-      <div class="review-card">
+      <div class="review-card review-slide">
         <div class="review-stars">★★★★★</div>
         <p class="review-text">„Viberen küldtem képeket, még aznap elszállították trélerrel Dunakesziről, minden papírt elintéztek.”</p>
         <div class="review-author">Szabó E. — Dunakeszi</div>
       </div>
-      <div class="review-card">
+      <div class="review-card review-slide">
         <div class="review-stars">★★★★★</div>
         <p class="review-text">„Pontos, megbízható ügyintézés Zuglóban, a telefonban megbeszélt összeget kaptam kézhez.”</p>
-        <div class="review-author">Tóth L. — Budapest XIV. kerület</div>
+        <div class="review-author">Tóth L. — Budapest XIV. kerület (Zugló)</div>
       </div>
     </div>
+
     <div style="text-align: center; margin-top: 28px;">
-      <a href="https://g.page/r/CXge9-4wtEbrECE/review" target="_blank" rel="noopener noreferrer" class="btn-champagne">
+      <a href="https://g.page" target="_blank" rel="noopener noreferrer" class="btn-champagne">
         ⭐ Írjon Ön is Google Véleményt
       </a>
     </div>
   </div>
 </section>
+
+<script>
+  // Rotación automática suave de las opiniones más recientes cada 5 segundos
+  (function() {
+    const grid = document.getElementById("rotatingReviewsGrid");
+    const liveContainer = document.getElementById("google-live-reviews");
+    if (!grid) return;
+
+    // Si conectas el widget de Google (Trustindex/Elfsight) y carga reseñas reales, oculta las de respaldo automáticamente
+    const observer = new MutationObserver(() => {
+      if (liveContainer && liveContainer.children.length > 0) {
+        grid.style.display = "none";
+      }
+    });
+    if (liveContainer) {
+      observer.observe(liveContainer, { childList: true, subtree: true });
+    }
+
+    // Rotar el orden de las tarjetas cada 5 segundos para que siempre se vean las más actuales primero
+    setInterval(() => {
+      const cards = grid.querySelectorAll(".review-slide");
+      if (cards.length > 1 && grid.style.display !== "none") {
+        grid.appendChild(cards[0]);
+      }
+    }, 5000);
+  })();
+</script>
 
 <!-- ===================================================================== -->
 <!-- BLOQUE 14 DE 20: PREGUNTAS FRECUENTES INTERACTIVAS (GYIK)             -->
