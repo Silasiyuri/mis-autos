@@ -1093,7 +1093,7 @@
   </div>
 </section>
 <!-- ===================================================================== -->
-<!-- BLOQUE 15B COMPLETO: COBERTURA LOCAL + QR OFICIAL ESCANEABLE GOOGLE   -->
+<!-- BLOQUE 15B COMPLETO: COBERTURA LOCAL + QR ESCANEABLE AUTOMÁTICO       -->
 <!-- ===================================================================== -->
 <section class="local-seo-section">
   <div class="container">
@@ -1131,22 +1131,37 @@
       </div>
 
       <a href="#" data-google-review="1" target="_blank" rel="noopener noreferrer" class="qr-box" style="text-decoration: none; display: block;">
-        <img src="images/qr-google.png" alt="SZHYDAUTÓ Google értékelés QR kód" style="width: 150px; height: 150px; object-fit: contain; margin: 0 auto 8px; display: block; pointer-events: auto;">
+        <div id="qrcode-google" style="width: 150px; height: 150px; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; background: #ffffff;"></div>
         <span>Olvassa be telefonjával az 5★ Google értékeléshez!</span>
       </a>
     </div>
   </div>
 </section>
 
+<script src="https://cloudflare.com"></script>
 <script>
-  // Asigna automáticamente la URL completa sin cortes a los botones y al QR
   (function() {
-    const fullReviewUrl = "https://g.page" + "CXge9-4wtEbrECE/review";
+    const fullReviewUrl = "https://g.page" + "r/CXge9-4wtEbrECE/review";
+
     document.querySelectorAll('a[data-google-review="1"]').forEach(link => {
       link.href = fullReviewUrl;
     });
+
+    const qrContainer = document.getElementById("qrcode-google");
+    if (qrContainer && typeof QRCode !== "undefined") {
+      qrContainer.innerHTML = "";
+      new QRCode(qrContainer, {
+        text: fullReviewUrl,
+        width: 150,
+        height: 150,
+        colorDark: "#161920",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
   })();
 </script>
+
 
 <!-- ===================================================================== -->
 <!-- BLOQUE 16 COMPLETO: FORMULARIO 30S + ESCUDO ANTI-SPAM                 -->
