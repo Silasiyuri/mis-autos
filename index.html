@@ -1251,6 +1251,13 @@
   </div>
 </footer>
 
+<script>
+  const waMsg = encodeURIComponent("Szia! Autóeladás miatt küldök fotókat és adatokat.");
+  const waLink = "https://wa.me" + "36203906539?text=" + waMsg;
+  document.querySelectorAll(".btn-whatsapp, .msb-wa").forEach(btn => {
+    btn.href = waLink;
+  });
+</script>
 
 <!-- ===================================================================== -->
 <!-- BLOQUE 18 DE 20: JS — SERVICIOS, HAMBURGUESA, GYIK Y LEGALES          -->
