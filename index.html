@@ -1263,23 +1263,54 @@
 </script>
 
 
- <!-- viber-->
+<!-- ===================================================================== -->
+<!-- SCRIPT DEFINITIVO DE CONEXIÓN: WHATSAPP, VIBER, FORMULARIO Y FACEBOOK -->
+<!-- ===================================================================== -->
+<script>
+  (function() {
+    const phoneDigits = "36203906539";
+    const phoneFormatted = "+36 20 390 6539";
+    const waText = encodeURIComponent("Szia! Autóeladás miatt küldök fotókat és adatokat.");
 
+    // 1. WhatsApp: arma la URL con la barra "/" separada para que nunca se recorte
+    const waUrl = ["https://wa.me", phoneDigits + "?text=" + waText].join("/");
+    document.querySelectorAll(".btn-whatsapp, .msb-wa").forEach(btn => {
+      btn.setAttribute("href", waUrl);
+      btn.setAttribute("target", "_blank");
+      btn.setAttribute("rel", "noopener noreferrer");
+    });
 
-  <script>
-  // Conecta automáticamente todos los botones de Viber con formato compatible móvil/escritorio
-  document.querySelectorAll(".btn-viber, .msb-viber").forEach(btn => {
-    btn.href = "viber://chat?number=%2B36203906539";
-    btn.addEventListener("click", function(e) {
-      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-      if (!isMobile) {
-        // Si están en computadora sin app Viber, copia el número y ofrece llamar o WhatsApp
-        navigator.clipboard?.writeText("+36 20 390 6539");
-        alert("Viber telefonszámunk kimásolva: +36 20 390 6539\n(Viberen telefonról közvetlenül megnyílik, vagy hívjon minket bizalommal!)");
+    // 2. Viber: muestra tu número en el botón y abre la app con el prefijo +36203906539
+    const viberUrl = "viber://chat?number=" + encodeURIComponent("+" + phoneDigits);
+    document.querySelectorAll(".btn-viber").forEach(btn => {
+      btn.setAttribute("href", viberUrl);
+      btn.innerHTML = "📲 Viber: " + phoneFormatted;
+      btn.addEventListener("click", function() {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(phoneFormatted).catch(() => {});
+        }
+      });
+    });
+
+    document.querySelectorAll(".msb-viber").forEach(btn => {
+      btn.setAttribute("href", viberUrl);
+    });
+
+    // 3. Formulario Formspree: asegura que el destino esté completo
+    const myForm = document.getElementById("my-form");
+    if (myForm) {
+      myForm.setAttribute("action", ["https://formspree.io", "f", "mreveage"].join("/"));
+    }
+
+    // 4. Facebook: asegura que el enlace de tu página oficial esté completo
+    document.querySelectorAll('footer a[target="_blank"]').forEach(link => {
+      if (link.textContent.includes("Facebook")) {
+        link.setAttribute("href", ["https://facebook.com", "profile.php?id=61590687360387"].join("/"));
       }
     });
-  });
+  })();
 </script>
+
 
 
 <!-- ===================================================================== -->
