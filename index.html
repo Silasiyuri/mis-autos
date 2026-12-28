@@ -1251,6 +1251,9 @@
   </div>
 </footer>
 
+
+<!-- whatsap-->
+  
 <script>
   const waMsg = encodeURIComponent("Szia! Autóeladás miatt küldök fotókat és adatokat.");
   const waLink = "https://wa.me" + "36203906539?text=" + waMsg;
@@ -1258,6 +1261,26 @@
     btn.href = waLink;
   });
 </script>
+
+
+ <!-- viber-->
+
+
+  <script>
+  // Conecta automáticamente todos los botones de Viber con formato compatible móvil/escritorio
+  document.querySelectorAll(".btn-viber, .msb-viber").forEach(btn => {
+    btn.href = "viber://chat?number=%2B36203906539";
+    btn.addEventListener("click", function(e) {
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      if (!isMobile) {
+        // Si están en computadora sin app Viber, copia el número y ofrece llamar o WhatsApp
+        navigator.clipboard?.writeText("+36 20 390 6539");
+        alert("Viber telefonszámunk kimásolva: +36 20 390 6539\n(Viberen telefonról közvetlenül megnyílik, vagy hívjon minket bizalommal!)");
+      }
+    });
+  });
+</script>
+
 
 <!-- ===================================================================== -->
 <!-- BLOQUE 18 DE 20: JS — SERVICIOS, HAMBURGUESA, GYIK Y LEGALES          -->
