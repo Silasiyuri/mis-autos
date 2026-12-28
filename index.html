@@ -1269,10 +1269,14 @@
       btn.setAttribute("rel", "noopener noreferrer");
     });
 
-    // 2. Viber: muestra tu número en el botón y abre la app con el prefijo +36203906539
-    const viberUrl = "viber://chat?number=" + encodeURIComponent("+" + phoneDigits);
+        // 2. Viber: formato sin '+' (viber://add?number=36203906539) compatible con Android/iOS + copia automática
+    const viberAddUrl = "viber://add?number=" + phoneDigits;
+    const viberChatUrl = "viber://chat?number=" + phoneDigits;
+    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const finalViberUrl = isIOS ? viberChatUrl : viberAddUrl;
+
     document.querySelectorAll(".btn-viber").forEach(btn => {
-      btn.setAttribute("href", viberUrl);
+      btn.setAttribute("href", finalViberUrl);
       btn.innerHTML = "📲 Viber: " + phoneFormatted;
       btn.addEventListener("click", function() {
         if (navigator.clipboard) {
@@ -1282,8 +1286,14 @@
     });
 
     document.querySelectorAll(".msb-viber").forEach(btn => {
-      btn.setAttribute("href", viberUrl);
+      btn.setAttribute("href", finalViberUrl);
+      btn.addEventListener("click", function() {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(phoneFormatted).catch(() => {});
+        }
+      });
     });
+
 
     // 3. Formulario Formspree: asegura que el destino esté completo
     const myForm = document.getElementById("my-form");
