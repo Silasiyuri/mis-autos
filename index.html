@@ -975,7 +975,7 @@
       <!-- Pega aquí tu etiqueta <script defer async src="..."></script> de Trustindex o Elfsight -->
     </div>
 
-    <!-- CARRUSEL ROTATIVO DE OPINIONES ACTUALES (Muestra las más recientes en rotación) -->
+    <!-- CARRUSEL ROTATIVO DE OPINIONES ACTUALES -->
     <div class="reviews-grid" id="rotatingReviewsGrid">
       <div class="review-card review-slide">
         <div class="review-stars">★★★★★</div>
@@ -995,7 +995,7 @@
     </div>
 
     <div style="text-align: center; margin-top: 28px;">
-      <a href="https://g.page" target="_blank" rel="noopener noreferrer" class="btn-champagne">
+      <a href="https://g.page/r/CXge9-4wtEbrECE/review" target="_blank" rel="noopener noreferrer" class="btn-champagne">
         ⭐ Írjon Ön is Google Véleményt
       </a>
     </div>
@@ -1003,13 +1003,11 @@
 </section>
 
 <script>
-  // Rotación automática suave de las opiniones más recientes cada 5 segundos
   (function() {
     const grid = document.getElementById("rotatingReviewsGrid");
     const liveContainer = document.getElementById("google-live-reviews");
     if (!grid) return;
 
-    // Si conectas el widget de Google (Trustindex/Elfsight) y carga reseñas reales, oculta las de respaldo automáticamente
     const observer = new MutationObserver(() => {
       if (liveContainer && liveContainer.children.length > 0) {
         grid.style.display = "none";
@@ -1019,7 +1017,6 @@
       observer.observe(liveContainer, { childList: true, subtree: true });
     }
 
-    // Rotar el orden de las tarjetas cada 5 segundos para que siempre se vean las más actuales primero
     setInterval(() => {
       const cards = grid.querySelectorAll(".review-slide");
       if (cards.length > 1 && grid.style.display !== "none") {
