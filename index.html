@@ -961,40 +961,32 @@
 </section>
 
 <!-- ===================================================================== -->
-<!-- BLOQUE 13 COMPLETO: OPINIONES REALES ROTATIVAS + WIDGET GOOGLE        -->
+<!-- BLOQUE 13 COMPLETO: SOLO OPINIONES REALES DE GOOGLE (SIN RELLENO)     -->
 <!-- ===================================================================== -->
 <section id="velemenyek" class="reviews-section">
   <div class="container">
     <div class="section-header">
       <h2>Ügyfeleink Visszajelzései</h2>
-      <p>Valós, legfrissebb tapasztalatok budapesti és Pest megyei autóeladásokból.</p>
+      <p>Valós, ellenőrzött Google-értékelések budapesti és Pest megyei ügyfeleinktől.</p>
     </div>
 
-    <!-- AQUÍ SE MOSTRARÁN AUTOMÁTICAMENTE TUS RESEÑAS REALES DE GOOGLE MAPS -->
+    <!-- CONTENEDOR DONDE APARECERÁN AUTOMÁTICAMENTE TUS RESEÑAS REALES DE GOOGLE -->
     <div id="google-live-reviews">
       <!-- Pega aquí tu etiqueta <script defer async src="..."></script> de Trustindex o Elfsight -->
     </div>
 
-    <!-- CARRUSEL ROTATIVO DE OPINIONES ACTUALES -->
-    <div class="reviews-grid" id="rotatingReviewsGrid">
-      <div class="review-card review-slide">
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text">„Egy órán belül kiértek Újpestre, korrekt árat adtak és azonnal készpénzben fizettek.”</p>
-        <div class="review-author">Kovács G. — Budapest IV. kerület (Újpest)</div>
-      </div>
-      <div class="review-card review-slide">
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text">„Viberen küldtem képeket, még aznap elszállították trélerrel Dunakesziről, minden papírt elintéztek.”</p>
-        <div class="review-author">Szabó E. — Dunakeszi</div>
-      </div>
-      <div class="review-card review-slide">
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text">„Pontos, megbízható ügyintézés Zuglóban, a telefonban megbeszélt összeget kaptam kézhez.”</p>
-        <div class="review-author">Tóth L. — Budapest XIV. kerület (Zugló)</div>
-      </div>
+    <!-- MENSAJE LIMPIO QUE SE OCULTA AUTOMÁTICAMENTE CUANDO CARGAN OPINIONES REALES -->
+    <div id="no-reviews-placeholder" style="max-width: 680px; margin: 0 auto; text-align: center; padding: 28px 22px; background: var(--bg-card); border: 1px solid var(--champagne-border); border-radius: 14px;">
+      <p style="color: var(--text-secondary); font-size: 15px; margin-bottom: 18px;">
+        Már eladta nekünk autóját vagy igénybe vette autószállítási szolgáltatásunkat? Ossza meg tapasztalatát Google Cégprofilunkon!
+      </p>
+      <a href="https://g.page/r/CXge9-4wtEbrECE/review" target="_blank" rel="noopener noreferrer" class="btn-champagne">
+        ⭐ Írjon Ön is Google Véleményt
+      </a>
     </div>
 
-    <div style="text-align: center; margin-top: 28px;">
+    <!-- BOTÓN EXTRA QUE SOLO APARECE CUANDO YA HAY RESEÑAS REALES MOSTRÁNDOSE -->
+    <div id="more-reviews-cta" style="display: none; text-align: center; margin-top: 28px;">
       <a href="https://g.page/r/CXge9-4wtEbrECE/review" target="_blank" rel="noopener noreferrer" class="btn-champagne">
         ⭐ Írjon Ön is Google Véleményt
       </a>
@@ -1003,26 +995,24 @@
 </section>
 
 <script>
+  // Muestra las opiniones solo cuando el widget de Google carga reseñas reales
   (function() {
-    const grid = document.getElementById("rotatingReviewsGrid");
     const liveContainer = document.getElementById("google-live-reviews");
-    if (!grid) return;
+    const placeholder = document.getElementById("no-reviews-placeholder");
+    const moreCta = document.getElementById("more-reviews-cta");
+    if (!liveContainer) return;
 
-    const observer = new MutationObserver(() => {
-      if (liveContainer && liveContainer.children.length > 0) {
-        grid.style.display = "none";
+    const checkRealReviews = () => {
+      const hasReviews = liveContainer.querySelectorAll("div, article, iframe, blockquote").length > 0;
+      if (hasReviews) {
+        if (placeholder) placeholder.style.display = "none";
+        if (moreCta) moreCta.style.display = "block";
       }
-    });
-    if (liveContainer) {
-      observer.observe(liveContainer, { childList: true, subtree: true });
-    }
+    };
 
-    setInterval(() => {
-      const cards = grid.querySelectorAll(".review-slide");
-      if (cards.length > 1 && grid.style.display !== "none") {
-        grid.appendChild(cards[0]);
-      }
-    }, 5000);
+    const observer = new MutationObserver(checkRealReviews);
+    observer.observe(liveContainer, { childList: true, subtree: true });
+    checkRealReviews();
   })();
 </script>
 
