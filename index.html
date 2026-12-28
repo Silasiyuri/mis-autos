@@ -1253,7 +1253,7 @@
 
 
 <!-- ===================================================================== -->
-<!-- SCRIPT DEFINITIVO DE CONEXIÓN: WHATSAPP, VIBER, FORMULARIO Y FACEBOOK -->
+<!-- SCRIPT DEFINITIVO: WHATSAPP + ASISTENTE INTELIGENTE PARA VIBER        -->
 <!-- ===================================================================== -->
 <script>
   (function() {
@@ -1261,7 +1261,7 @@
     const phoneFormatted = "+36 20 390 6539";
     const waText = encodeURIComponent("Szia! Autóeladás miatt küldök fotókat és adatokat.");
 
-    // 1. WhatsApp: arma la URL con la barra "/" separada para que nunca se recorte
+    // 1. WhatsApp directo con mensaje listo
     const waUrl = ["https://wa.me", phoneDigits + "?text=" + waText].join("/");
     document.querySelectorAll(".btn-whatsapp, .msb-wa").forEach(btn => {
       btn.setAttribute("href", waUrl);
@@ -1269,39 +1269,54 @@
       btn.setAttribute("rel", "noopener noreferrer");
     });
 
-        // 2. Viber: formato sin '+' (viber://add?number=36203906539) compatible con Android/iOS + copia automática
-    const viberAddUrl = "viber://add?number=" + phoneDigits;
-    const viberChatUrl = "viber://chat?number=" + phoneDigits;
-    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-    const finalViberUrl = isIOS ? viberChatUrl : viberAddUrl;
+    // 2. Viber: muestra el número y abre ventana clara con copia en 1 clic + apertura de Viber
+    function openViberHelper(e) {
+      e.preventDefault();
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(phoneFormatted).catch(() => {});
+      }
+      const modal = document.getElementById("legalModal");
+      const title = document.getElementById("legalTitle");
+      const body = document.getElementById("legalBody");
+      if (modal && title && body) {
+        title.innerText = "📲 Küldjön fotókat Viberen";
+        body.innerHTML = `
+          <p style="margin-bottom: 14px;">A Viber biztonsági szabályai miatt új beszélgetés indításához másolja ki telefonszámunkat, majd illessze be a Viber keresőjébe:</p>
+          <div style="background: rgba(184, 134, 11, 0.14); border: 1px solid var(--champagne); border-radius: 10px; padding: 14px; text-align: center; margin-bottom: 16px;">
+            <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-secondary); margin-bottom: 4px;">Viber Telefonszámunk (kimásolva ✓):</div>
+            <div style="font-size: 24px; font-weight: 700; color: var(--champagne-light); user-select: all;">${phoneFormatted}</div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <a href="viber://chat?number=%2B${phoneDigits}" class="btn-viber" style="justify-content: center; text-align: center;">
+              📲 Viber Alkalmazás Megnyitása
+            </a>
+            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp" style="justify-content: center; text-align: center;">
+              💬 Inkább WhatsApp-on küldöm (1 kattintás)
+            </a>
+          </div>
+        `;
+        modal.classList.add("active");
+      } else {
+        window.location.href = "viber://chat?number=%2B" + phoneDigits;
+      }
+    }
 
     document.querySelectorAll(".btn-viber").forEach(btn => {
-      btn.setAttribute("href", finalViberUrl);
+      btn.setAttribute("href", "viber://chat?number=%2B" + phoneDigits);
       btn.innerHTML = "📲 Viber: " + phoneFormatted;
-      btn.addEventListener("click", function() {
-        if (navigator.clipboard) {
-          navigator.clipboard.writeText(phoneFormatted).catch(() => {});
-        }
-      });
+      btn.addEventListener("click", openViberHelper);
     });
 
     document.querySelectorAll(".msb-viber").forEach(btn => {
-      btn.setAttribute("href", finalViberUrl);
-      btn.addEventListener("click", function() {
-        if (navigator.clipboard) {
-          navigator.clipboard.writeText(phoneFormatted).catch(() => {});
-        }
-      });
+      btn.setAttribute("href", "viber://chat?number=%2B" + phoneDigits);
+      btn.addEventListener("click", openViberHelper);
     });
 
-
-    // 3. Formulario Formspree: asegura que el destino esté completo
+    // 3. Formulario Formspree y Facebook
     const myForm = document.getElementById("my-form");
     if (myForm) {
       myForm.setAttribute("action", ["https://formspree.io", "f", "mreveage"].join("/"));
     }
-
-    // 4. Facebook: asegura que el enlace de tu página oficial esté completo
     document.querySelectorAll('footer a[target="_blank"]').forEach(link => {
       if (link.textContent.includes("Facebook")) {
         link.setAttribute("href", ["https://facebook.com", "profile.php?id=61590687360387"].join("/"));
@@ -1309,7 +1324,6 @@
     });
   })();
 </script>
-
 
 <!-- ===================================================================== -->
 <!-- BLOQUE 18 DE 20: JS — SERVICIOS, HAMBURGUESA, GYIK Y LEGALES          -->
