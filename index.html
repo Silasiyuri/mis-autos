@@ -65,106 +65,112 @@
     h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, serif; letter-spacing: 0.4px; }
     .container { width: 90%; max-width: 1180px; margin: 0 auto; }
 
-/* ===================================================================== */
-/* BLOQUE 3 DE 20: ESTILOS DE NAVBAR, LOGO Y MENÚ HAMBURGUESA            */
-/* ===================================================================== */
+<!-- ===================================================================== -->
+<!-- BLOQUE 3 COMPLETO: NAVBAR + MEGA MENÚ PROFESIONAL DE SERVICIOS        -->
+<!-- ===================================================================== -->
     .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: rgba(7, 9, 13, 0.94);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(11, 13, 18, 0.94); backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-hairline);
-      padding: 13px 0;
     }
-
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
+    .nav-container { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; position: relative; }
+    .nav-left { display: flex; align-items: center; gap: 18px; }
+    .brand-link { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; cursor: pointer; }
+    .logo-wrap {
+      width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--champagne);
+      overflow: hidden; background: #141820; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
     }
-
-    .brand-wrapper {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    .brand-text { display: flex; flex-direction: column; }
-    .brand-title { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; letter-spacing: 1.5px; color: var(--text-primary); line-height: 1; }
+    .logo-wrap img { width: 100%; height: 100%; object-fit: cover; pointer-events: auto; }
+    .brand-title { font-weight: 700; font-size: 16.5px; letter-spacing: 0.4px; }
     .brand-title span { color: var(--champagne); }
-    .brand-sub { font-size: 10px; text-transform: uppercase; letter-spacing: 1.8px; color: var(--text-secondary); margin-top: 3px; }
+    .brand-sub { font-size: 11px; color: var(--text-secondary); letter-spacing: 0.3px; }
 
     .nav-phone-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 15px;
-      border-radius: 50px;
-      background: rgba(197, 160, 89, 0.08);
-      border: 1px solid var(--champagne-border);
-      color: var(--champagne-light);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 13.5px;
-      transition: all 0.25s ease;
+      display: inline-flex; align-items: center; gap: 7px; background: rgba(200, 169, 110, 0.14);
+      border: 1px solid var(--champagne-border); color: var(--champagne-light);
+      padding: 8px 14px; border-radius: 50px; font-size: 13px; font-weight: 700; text-decoration: none; transition: all 0.25s ease;
     }
+    .nav-phone-pill:hover { background: var(--champagne); color: #0b0d12; }
 
-    .nav-phone-pill:hover { background: var(--champagne); color: #07090d; }
-    .status-dot { width: 7px; height: 7px; border-radius: 50%; background-color: #10b981; }
-
-    .nav-menu { display: flex; align-items: center; gap: 24px; }
+    .nav-menu { display: flex; align-items: center; gap: 26px; list-style: none; }
     .nav-link {
-      color: var(--text-primary); text-decoration: none; font-weight: 500; font-size: 14.5px;
-      cursor: pointer; background: none; border: none; font-family: inherit; padding: 6px 0; transition: color 0.25s ease;
+      background: none; border: none; color: var(--text-primary); font-family: inherit;
+      font-size: 15px; font-weight: 500; text-decoration: none; cursor: pointer; transition: color 0.25s ease; padding: 6px 0;
     }
-    .nav-link:hover, .nav-link.active { color: var(--champagne-light); }
+    .nav-link:hover, .nav-link.active-link { color: var(--champagne-light); }
 
-    .dropdown-container { position: relative; }
+    /* MEGA MENÚ PROFESIONAL */
+    .nav-dropdown { position: relative; }
     .dropdown-menu {
-      display: none; position: absolute; top: calc(100% + 14px); right: 0; min-width: 265px;
-      background: var(--bg-card); border: 1px solid var(--champagne-border); border-radius: 12px;
-      padding: 8px; list-style: none; box-shadow: var(--shadow-elevated); z-index: 1100;
+      position: absolute; top: calc(100% + 12px); left: -45px; min-width: 365px;
+      background: var(--bg-card); border: 1px solid var(--champagne-border);
+      border-radius: 14px; padding: 12px; list-style: none;
+      box-shadow: 0 22px 48px rgba(22, 25, 32, 0.18);
+      opacity: 0; visibility: hidden; transform: translateY(10px);
+      transition: all 0.25s ease; z-index: 1200;
     }
-    .dropdown-menu.open { display: block; }
+    .nav-dropdown.open .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+
     .dropdown-menu li button {
-      width: 100%; text-align: left; background: transparent; border: none; color: var(--text-primary);
-      padding: 11px 14px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; font-family: inherit;
+      width: 100%; background: none; border: none; color: var(--text-primary);
+      padding: 11px 14px; border-radius: 10px; cursor: pointer; font-family: inherit;
+      display: flex; align-items: flex-start; gap: 12px; text-align: left;
+      transition: all 0.2s ease;
     }
-    .dropdown-menu li button:hover { background: rgba(197, 160, 89, 0.12); color: var(--champagne-light); }
+    .dropdown-menu li button:hover {
+      background: rgba(184, 134, 11, 0.12);
+      transform: translateX(3px);
+    }
+    .dd-icon {
+      width: 36px; height: 36px; border-radius: 9px; flex-shrink: 0;
+      background: rgba(184, 134, 11, 0.15); border: 1px solid var(--champagne-border);
+      display: flex; align-items: center; justify-content: center; font-size: 17px;
+      margin-top: 1px;
+    }
+    .dd-text strong {
+      display: block; font-size: 14.5px; font-weight: 700; color: var(--text-primary);
+      margin-bottom: 2px; transition: color 0.2s ease;
+    }
+    .dropdown-menu li button:hover .dd-text strong { color: #9e7106; }
+    .dd-text span {
+      display: block; font-size: 12px; color: var(--text-secondary); line-height: 1.4; font-weight: 400;
+    }
+    .dd-footer {
+      margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--border-hairline);
+      display: flex; justify-content: space-between; align-items: center;
+      padding-left: 10px; padding-right: 10px; font-size: 12px; color: var(--text-secondary);
+    }
+    .dd-footer a {
+      color: #9e7106; font-weight: 700; text-decoration: none;
+    }
 
+    .contact-popover-wrap { position: relative; }
     .contact-popover {
-      display: none; position: absolute; top: calc(100% + 14px); right: 0; min-width: 230px;
-      background: var(--bg-card); border: 1px solid var(--champagne-border); border-radius: 12px;
-      padding: 16px; box-shadow: var(--shadow-elevated); z-index: 1100; text-align: center;
+      position: absolute; top: calc(100% + 12px); right: 0; width: 270px;
+      background: var(--bg-card); border: 1px solid var(--champagne-border);
+      border-radius: 12px; padding: 16px; box-shadow: var(--shadow-elevated);
+      opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.25s ease; z-index: 1200;
     }
-    .contact-popover.open { display: block; }
+    .contact-popover-wrap.open .contact-popover { opacity: 1; visibility: visible; transform: translateY(0); }
 
-    .hamburger-btn {
-      display: none; flex-direction: column; justify-content: center; gap: 5px; width: 40px; height: 40px;
-      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-hairline); border-radius: 8px; cursor: pointer; padding: 8px;
-    }
-    .hamburger-btn span { display: block; width: 100%; height: 2px; background-color: var(--champagne-light); border-radius: 2px; transition: all 0.3s ease; }
-    .hamburger-btn.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .hamburger-btn.active span:nth-child(2) { opacity: 0; }
-    .hamburger-btn.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 6px; }
+    .hamburger span { width: 26px; height: 2px; background: var(--champagne); transition: 0.3s; }
 
-    @media (max-width: 960px) {
+    @media (max-width: 900px) {
       .nav-phone-pill { display: none; }
-      .hamburger-btn { display: flex; }
+      .hamburger { display: flex; }
       .nav-menu {
-        display: none; position: absolute; top: 100%; left: 0; width: 100%; background: var(--bg-surface);
-        border-bottom: 1px solid var(--champagne-border); flex-direction: column; align-items: stretch; padding: 20px 5%; gap: 10px; box-shadow: var(--shadow-elevated);
+        position: absolute; top: 100%; left: 0; right: 0; background: #0d1016;
+        flex-direction: column; align-items: stretch; padding: 16px 20px; gap: 10px;
+        border-bottom: 1px solid var(--border-hairline); display: none;
       }
       .nav-menu.mobile-open { display: flex; }
-      .nav-link { text-align: left; font-size: 16px; padding: 10px 0; border-bottom: 1px solid var(--border-hairline); }
-      .dropdown-menu { position: static; box-shadow: none; border: none; background: rgba(255, 255, 255, 0.02); margin-top: 6px; padding-left: 12px; }
-      .contact-popover { position: static; margin-top: 8px; width: 100%; }
+      .dropdown-menu { position: static; min-width: 100%; box-shadow: none; margin-top: 8px; opacity: 1; visibility: visible; transform: none; display: none; }
+      .nav-dropdown.open .dropdown-menu { display: block; }
+      .contact-popover { position: static; width: 100%; box-shadow: none; margin-top: 8px; opacity: 1; visibility: visible; transform: none; display: none; }
+      .contact-popover-wrap.open .contact-popover { display: block; }
     }
+
 /* ===================================================================== */
 /* BLOQUE 4 DE 20: ESTILOS DE HERO, BOTONES Y BARRA DE CREDENCIALES      */
 /* ===================================================================== */
@@ -604,61 +610,86 @@
 
 
 <!-- ===================================================================== -->
-<!-- BLOQUE 7 DE 20: HEADER CON LOGO SVG Y MENÚ HAMBURGUESA                -->
+<!-- BLOQUE 7 COMPLETO: BARRA DE NAVEGACIÓN SUPERIOR CON MEGA MENÚ        -->
 <!-- ===================================================================== -->
-<header class="navbar" id="top">
-  <div class="container nav-inner">
-    <a href="#top" class="brand-wrapper" onclick="switchService('kezdolap')">
-      <svg width="54" height="46" viewBox="0 0 120 100" fill="none" xmlns="http://w3.org" aria-label="SZHYDAUTÓ Logo">
-        <path d="M12 38L60 12L108 38" stroke="#c5a059" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M24 38V45M96 38V45" stroke="#c5a059" stroke-width="3" stroke-linecap="round"/>
-        <path d="M20 68C20 62 24 58 31 57L43 45C46 42 51 40 57 40H74C80 40 85 42 89 46L98 56C104 58 107 62 107 68V75H96C96 68 90 63 84 63C78 63 72 68 72 75H48C48 68 42 63 36 63C30 63 24 68 24 75H20V68Z" fill="#141b26" stroke="#f1f5f9" stroke-width="3.2" stroke-linejoin="round"/>
-        <circle cx="36" cy="75" r="8" fill="#07090d" stroke="#c5a059" stroke-width="3.2"/>
-        <circle cx="84" cy="75" r="8" fill="#07090d" stroke="#c5a059" stroke-width="3.2"/>
-        <circle cx="94" cy="24" r="14" fill="#07090d" stroke="#c5a059" stroke-width="3"/>
-        <text x="94" y="29" text-anchor="middle" fill="#e2c588" font-family="Inter, sans-serif" font-weight="800" font-size="15">$</text>
-      </svg>
-      <div class="brand-text">
-        <span class="brand-title">SZHYD<span>AUTÓ</span></span>
-        <span class="brand-sub">Készpénzes Autófelvásárlás</span>
-      </div>
-    </a>
+<header class="navbar">
+  <div class="container nav-container">
+    <div class="nav-left">
+      <a class="brand-link" onclick="selectService('kezdolap')">
+        <div class="logo-wrap">
+          <img src="images/Photoroom_20260626_235125.png?v=7" alt="SZHYDAUTÓ Logó">
+        </div>
+        <div>
+          <div class="brand-title">SZHYD<span>AUTÓ</span></div>
+          <div class="brand-sub">Készpénzes Autófelvásárlás</div>
+        </div>
+      </a>
+      <a href="tel:+36203906539" class="nav-phone-pill" onclick="trackLead('phone_header')">☎️ 0–24 Hívható: +36 20 390 6539</a>
+    </div>
 
-    <a href="tel:+36203906539" class="nav-phone-pill">
-      <span class="status-dot"></span>
-      <span>0–24 Hívható: +36 20 390 6539</span>
-    </a>
-
-    <button class="hamburger-btn" id="hamburgerBtn" onclick="toggleMobileMenu(event)" aria-label="Menü megnyitása">
-      <span></span>
-      <span></span>
-      <span></span>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Menü megnyitása" aria-expanded="false">
+      <span></span><span></span><span></span>
     </button>
 
-    <nav class="nav-menu" id="navMenu">
-      <button class="nav-link active" id="nav-kezdolap" onclick="switchService('kezdolap')">Kezdőlap</button>
-
-      <div class="dropdown-container">
-        <button class="nav-link" id="boton-autoeladas" onclick="toggleDropdown(event)">Szolgáltatások ▾</button>
-        <ul id="menu-desplegable" class="dropdown-menu">
-          <li><button onclick="switchService('kezdolap', true)">Autó Felvásárlás Készpénzért</button></li>
-          <li><button onclick="switchService('autovetel')">Autóvétel Készpénzért</button></li>
-          <li><button onclick="switchService('roncsauto')">Roncsautó Felvásárlás</button></li>
-          <li><button onclick="switchService('szallitas')">Autó Szállítás (0–24)</button></li>
-        </ul>
-      </div>
-
-      <a href="#velemenyek" class="nav-link" onclick="closeAllMenus()">Vélemények</a>
-      <a href="#gyik" class="nav-link" onclick="closeAllMenus()">GYIK</a>
-
-      <div class="dropdown-container">
-        <button class="nav-link" onclick="togglePhonePopover(event)">Kapcsolat</button>
-        <div id="caja-telefono" class="contact-popover">
-          <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 6px;">Közvetlen ügyfélszolgálat (0–24):</p>
-          <a href="tel:+36203906539" style="color: var(--champagne-light); font-weight: 700; font-size: 16px; text-decoration: none; display: block; margin-bottom: 8px;">☎️ +36 20 390 6539</a>
-          <a href="#eladas" onclick="closeAllMenus()" style="font-size: 12px; color: var(--text-primary); text-decoration: underline;">Online ajánlatkérés →</a>
-        </div>
-      </div>
+    <nav>
+      <ul class="nav-menu" id="navMenu">
+        <li><button type="button" class="nav-link active-link" id="nav-kezdolap" onclick="selectService('kezdolap')">Kezdőlap</button></li>
+        <li class="nav-dropdown" id="serviceDropdown">
+          <button type="button" class="nav-link" id="serviceMenuBtn">Szolgáltatások ▾</button>
+          <ul class="dropdown-menu">
+            <li>
+              <button type="button" onclick="selectService('felvasarlas')">
+                <span class="dd-icon">💵</span>
+                <span class="dd-text">
+                  <strong>Autó Felvásárlás Készpénzért</strong>
+                  <span>Azonnali készpénzes vagy banki kifizetés akár 1 órán belül</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="selectService('autovetel')">
+                <span class="dd-icon">🚗</span>
+                <span class="dd-text">
+                  <strong>Autóvétel Készpénzért</strong>
+                  <span>Díjmentes helyszíni értékbecslés Budapesten és Pest megyében</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="selectService('roncsauto')">
+                <span class="dd-icon">🛠️</span>
+                <span class="dd-text">
+                  <strong>Roncsautó &amp; Hibás Autó Felvásárlás</strong>
+                  <span>Sérült, motorhibás, lejárt műszakis járművek forgalomból kivonással</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="selectService('szallitas')">
+                <span class="dd-icon">🚛</span>
+                <span class="dd-text">
+                  <strong>Autó Szállítás Trélerrel (0–24)</strong>
+                  <span>Biztonságos személyautó-szállítás Budapest és vidék között</span>
+                </span>
+              </button>
+            </li>
+            <li class="dd-footer">
+              <span>Ingyenes kiszállás 0–24</span>
+              <a href="tel:+36203906539">☎️ +36 20 390 6539</a>
+            </li>
+          </ul>
+        </li>
+        <li><a href="#velemenyek" class="nav-link">Vélemények</a></li>
+        <li><a href="#gyik" class="nav-link">GYIK</a></li>
+        <li class="contact-popover-wrap" id="contactWrap">
+          <button type="button" class="nav-link" id="contactBtn">Kapcsolat</button>
+          <div class="contact-popover">
+            <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 4px;">Közvetlen ügyfélszolgálat (0–24):</div>
+            <a href="tel:+36203906539" style="display: block; color: var(--champagne-light); font-size: 18px; font-weight: 700; text-decoration: none; margin-bottom: 10px;">☎️ +36 20 390 6539</a>
+            <a href="#eladas" class="btn-champagne" style="width: 100%; padding: 9px 14px; font-size: 13px;" onclick="closeAllMenus()">Online ajánlatkérés →</a>
+          </div>
+        </li>
+      </ul>
     </nav>
   </div>
 </header>
