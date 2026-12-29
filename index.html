@@ -1322,6 +1322,52 @@
 </script>
 
 
+
+
+
+
+<script>
+  (function() {
+    // 1. Permite abrir/expandir cualquier tarjeta del carrusel al hacer clic
+    var cards = document.querySelectorAll(".benefit-card, .carousel-card, .why-card, [class*='carousel'] > div");
+    cards.forEach(function(card) {
+      if (!card.querySelector("h3")) return;
+      card.style.cursor = "pointer";
+      card.addEventListener("click", function() {
+        var titleEl = card.querySelector("h3");
+        var allParagraphs = card.querySelectorAll("p");
+        var extraText = "";
+        allParagraphs.forEach(function(p, idx) {
+          if (idx > 0) extraText += (extraText ? "\n\n" : "") + p.textContent.trim();
+        });
+        var fullText = extraText || (allParagraphs[0] ? allParagraphs[0].textContent.trim() : "");
+
+        var modal = document.getElementById("textModal");
+        var mTitle = document.getElementById("modalTitle");
+        var mBody = document.getElementById("modalBody");
+        if (modal && mTitle && mBody && titleEl && fullText) {
+          mTitle.textContent = titleEl.textContent.trim();
+          mBody.textContent = fullText;
+          modal.classList.add("active");
+          modal.style.display = "flex";
+        }
+      });
+    });
+
+    // 2. Asegura que el botón cerrar (×) del modal funcione siempre
+    window.closeModal = function() {
+      var modal = document.getElementById("textModal");
+      if (modal) {
+        modal.classList.remove("active");
+        modal.style.display = "none";
+      }
+    };
+  })();
+</script>
+
+
+  
+
 <!-- ===================================================================== -->
 <!-- BLOQUE 18 DE 20: JS — SERVICIOS, HAMBURGUESA, GYIK Y LEGALES          -->
 <!-- ===================================================================== -->
