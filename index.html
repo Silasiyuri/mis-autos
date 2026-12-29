@@ -610,10 +610,10 @@
 
 
 <!-- ===================================================================== -->
-<!-- BLOQUE 7 COMPLETO: BARRA SUPERIOR + MEGA MENÚ PRO (HOVER Y CLIC)      -->
+<!-- BLOQUE 7 COMPLETO: BARRA SUPERIOR + MENÚ EJECUTIVO MINIMALISTA        -->
 <!-- ===================================================================== -->
 <style>
-  /* Apertura automática al pasar el cursor (hover) y al hacer clic (.open) */
+  /* Apertura fluida al pasar el ratón y al hacer clic */
   .nav-dropdown:hover .dropdown-menu,
   .nav-dropdown.open .dropdown-menu,
   .contact-popover-wrap:hover .contact-popover,
@@ -624,26 +624,6 @@
     pointer-events: auto !important;
   }
 
-  .dropdown-menu {
-    position: absolute;
-    top: calc(100% + 10px);
-    left: -140px;
-    width: 660px;
-    max-width: 92vw;
-    background: var(--bg-card);
-    border: 1px solid var(--champagne-border);
-    border-radius: 16px;
-    padding: 18px;
-    list-style: none;
-    box-shadow: 0 24px 55px rgba(15, 23, 42, 0.22);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(10px);
-    transition: all 0.22s ease;
-    z-index: 2500;
-  }
-
-  /* Puente invisible para que no se cierre al mover el ratón hacia abajo */
   .nav-dropdown::after,
   .contact-popover-wrap::after {
     content: "";
@@ -651,122 +631,125 @@
     left: 0;
     right: 0;
     top: 100%;
-    height: 14px;
+    height: 16px;
   }
 
-  .mega-menu-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 6px 12px;
-    margin-bottom: 12px;
-    border-bottom: 1px solid var(--border-hairline);
-    font-size: 11.5px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    color: var(--champagne-light);
-  }
-
-  .mega-menu-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
-
-  .mega-item-btn {
-    width: 100%;
-    background: rgba(184, 134, 11, 0.04);
-    border: 1px solid var(--border-hairline);
+  .dropdown-menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: -20px;
+    width: 420px;
+    max-width: 92vw;
+    background: rgba(16, 19, 26, 0.97);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(212, 175, 55, 0.25);
     border-radius: 12px;
-    padding: 13px 14px;
+    padding: 8px;
+    list-style: none;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    z-index: 2500;
+  }
+
+  .exec-item-btn {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 16px;
     cursor: pointer;
     font-family: inherit;
     display: flex;
-    align-items: flex-start;
-    gap: 12px;
+    align-items: center;
+    gap: 14px;
     text-align: left;
-    transition: all 0.2s ease;
+    transition: background 0.18s ease;
+    position: relative;
   }
 
-  .mega-item-btn:hover {
-    background: rgba(184, 134, 11, 0.14);
-    border-color: var(--champagne);
-    transform: translateY(-2px);
+  .exec-item-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
   }
 
-  .dd-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
+  .exec-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
     flex-shrink: 0;
-    background: linear-gradient(135deg, rgba(184, 134, 11, 0.22), rgba(184, 134, 11, 0.08));
-    border: 1px solid var(--champagne-border);
+    background: rgba(212, 175, 55, 0.08);
+    border: 1px solid rgba(212, 175, 55, 0.2);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 19px;
+    color: #d4af37;
+    transition: all 0.2s ease;
   }
 
-  .dd-text strong {
+  .exec-item-btn:hover .exec-icon {
+    background: #d4af37;
+    color: #0b0d12;
+  }
+
+  .exec-text {
+    flex: 1;
+  }
+
+  .exec-text strong {
     display: block;
     font-size: 14px;
-    font-weight: 700;
-    color: var(--text-primary);
-    margin-bottom: 3px;
+    font-weight: 600;
+    color: #f8fafc;
+    letter-spacing: 0.2px;
+    margin-bottom: 2px;
   }
 
-  .mega-item-btn:hover .dd-text strong {
-    color: var(--champagne-light);
-  }
-
-  .dd-text span {
+  .exec-text span {
     display: block;
     font-size: 12px;
-    color: var(--text-secondary);
-    line-height: 1.45;
+    color: #94a3b8;
+    line-height: 1.35;
   }
 
-  .dd-badge {
-    display: inline-block;
-    margin-top: 6px;
-    font-size: 10.5px;
-    font-weight: 700;
-    color: var(--champagne-light);
-    background: rgba(184, 134, 11, 0.14);
-    padding: 2px 8px;
-    border-radius: 50px;
+  .exec-arrow {
+    color: #64748b;
+    font-size: 14px;
+    transition: transform 0.2s ease, color 0.2s ease;
   }
 
-  .dd-footer {
-    margin-top: 14px;
-    padding: 12px 14px;
-    background: rgba(184, 134, 11, 0.1);
-    border: 1px solid var(--champagne-border);
-    border-radius: 10px;
+  .exec-item-btn:hover .exec-arrow {
+    color: #d4af37;
+    transform: translateX(3px);
+  }
+
+  .exec-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.07);
+    margin: 4px 12px;
+  }
+
+  .exec-footer {
+    padding: 12px 16px 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    font-size: 12.5px;
-    color: var(--text-primary);
+    font-size: 12px;
+    color: #94a3b8;
   }
 
-  .dd-footer-actions {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-  }
-
-  .dd-call-link {
-    background: linear-gradient(135deg, #c9971c, #9e7106);
-    color: #ffffff !important;
-    padding: 7px 14px;
-    border-radius: 8px;
-    font-weight: 700;
-    font-size: 12.5px;
+  .exec-footer a {
+    color: #d4af37;
+    font-weight: 600;
     text-decoration: none;
+    letter-spacing: 0.3px;
+    transition: opacity 0.2s;
+  }
+
+  .exec-footer a:hover {
+    opacity: 0.8;
   }
 
   @media (max-width: 900px) {
@@ -775,7 +758,7 @@
       width: 100%;
       left: 0;
       box-shadow: none;
-      margin-top: 8px;
+      margin-top: 6px;
       display: none;
       opacity: 1 !important;
       visibility: visible !important;
@@ -783,9 +766,6 @@
     }
     .nav-dropdown.open .dropdown-menu {
       display: block !important;
-    }
-    .mega-menu-grid {
-      grid-template-columns: 1fr;
     }
   }
 </style>
@@ -802,7 +782,7 @@
           <div class="brand-sub">Készpénzes Autófelvásárlás</div>
         </div>
       </a>
-      <a href="tel:+36203906539" class="nav-phone-pill" onclick="trackLead('phone_header')">☎️ 0–24 Hívható: +36 20 390 6539</a>
+      <a href="tel:+36203906539" class="nav-phone-pill" onclick="trackLead('phone_header')">0–24 Hívható: +36 20 390 6539</a>
     </div>
 
     <button class="hamburger" id="hamburgerBtn" aria-label="Menü megnyitása" aria-expanded="false">
@@ -815,52 +795,55 @@
         <li class="nav-dropdown" id="serviceDropdown">
           <button type="button" class="nav-link" id="serviceMenuBtn">Szolgáltatások ▾</button>
           <div class="dropdown-menu">
-            <div class="mega-menu-header">
-              <span>SZHYDAUTÓ Prémium Szolgáltatások</span>
-              <span>Budapest &amp; Pest Megye • 0–24</span>
-            </div>
-            <div class="mega-menu-grid">
-              <button type="button" class="mega-item-btn" onclick="selectService('felvasarlas')">
-                <span class="dd-icon">💵</span>
-                <span class="dd-text">
-                  <strong>Autó Felvásárlás Készpénzért</strong>
-                  <span>Azonnali készpénzes vagy banki kifizetés hivatalos adásvételi szerződéssel.</span>
-                  <span class="dd-badge">⚡ Akár 60 percen belül</span>
-                </span>
-              </button>
+            <button type="button" class="exec-item-btn" onclick="selectService('felvasarlas')">
+              <span class="exec-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+              </span>
+              <span class="exec-text">
+                <strong>Autó Felvásárlás Készpénzért</strong>
+                <span>Azonnali kifizetés szerződéssel, 60 percen belül</span>
+              </span>
+              <span class="exec-arrow">→</span>
+            </button>
 
-              <button type="button" class="mega-item-btn" onclick="selectService('autovetel')">
-                <span class="dd-icon">🚗</span>
-                <span class="dd-text">
-                  <strong>Autóvétel Készpénzért</strong>
-                  <span>Díjmentes helyszíni állapotfelmérés és értékbecslés reális piaci áron.</span>
-                  <span class="dd-badge">📍 Ingyenes kiszállás</span>
-                </span>
-              </button>
+            <button type="button" class="exec-item-btn" onclick="selectService('autovetel')">
+              <span class="exec-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+              </span>
+              <span class="exec-text">
+                <strong>Autóvétel Készpénzért</strong>
+                <span>Díjmentes helyszíni állapotfelmérés és értékbecslés</span>
+              </span>
+              <span class="exec-arrow">→</span>
+            </button>
 
-              <button type="button" class="mega-item-btn" onclick="selectService('roncsauto')">
-                <span class="dd-icon">🛠️</span>
-                <span class="dd-text">
-                  <strong>Roncsautó &amp; Hibás Autó Felvásárlás</strong>
-                  <span>Motorhibás, törött, totálkáros vagy lejárt műszakis autók átvétele.</span>
-                  <span class="dd-badge">📑 Forgalomból kivonással</span>
-                </span>
-              </button>
+            <button type="button" class="exec-item-btn" onclick="selectService('roncsauto')">
+              <span class="exec-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              </span>
+              <span class="exec-text">
+                <strong>Roncsautó &amp; Hibás Autó Felvásárlás</strong>
+                <span>Sérült, műszaki hibás járművek forgalomból kivonással</span>
+              </span>
+              <span class="exec-arrow">→</span>
+            </button>
 
-              <button type="button" class="mega-item-btn" onclick="selectService('szallitas')">
-                <span class="dd-icon">🚛</span>
-                <span class="dd-text">
-                  <strong>Autó Szállítás Trélerrel (0–24)</strong>
-                  <span>Személyautók biztonságos szállítása Budapest és vidék között.</span>
-                  <span class="dd-badge">🛡️ Teljes körű biztosítás</span>
-                </span>
-              </button>
-            </div>
-            <div class="dd-footer">
-              <span><strong>Sürgős eladás?</strong> Küldjön fotót Viberen vagy hívjon azonnal:</span>
-              <div class="dd-footer-actions">
-                <a href="tel:+36203906539" class="dd-call-link">☎️ +36 20 390 6539</a>
-              </div>
+            <button type="button" class="exec-item-btn" onclick="selectService('szallitas')">
+              <span class="exec-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5"/><path d="M14 17h1"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+              </span>
+              <span class="exec-text">
+                <strong>Autó Szállítás Trélerrel (0–24)</strong>
+                <span>Biztonságos szállítás Budapest és vidék között</span>
+              </span>
+              <span class="exec-arrow">→</span>
+            </button>
+
+            <div class="exec-divider"></div>
+
+            <div class="exec-footer">
+              <span>Budapest &amp; Pest megye (0–24)</span>
+              <a href="tel:+36203906539">+36 20 390 6539</a>
             </div>
           </div>
         </li>
@@ -870,7 +853,7 @@
           <button type="button" class="nav-link" id="contactBtn">Kapcsolat</button>
           <div class="contact-popover">
             <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 4px;">Közvetlen ügyfélszolgálat (0–24):</div>
-            <a href="tel:+36203906539" style="display: block; color: var(--champagne-light); font-size: 18px; font-weight: 700; text-decoration: none; margin-bottom: 10px;">☎️ +36 20 390 6539</a>
+            <a href="tel:+36203906539" style="display: block; color: var(--champagne-light); font-size: 18px; font-weight: 700; text-decoration: none; margin-bottom: 10px;">+36 20 390 6539</a>
             <a href="#eladas" class="btn-champagne" style="width: 100%; padding: 9px 14px; font-size: 13px;" onclick="closeAllMenus()">Online ajánlatkérés →</a>
           </div>
         </li>
